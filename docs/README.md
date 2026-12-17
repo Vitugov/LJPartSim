@@ -49,6 +49,7 @@ Domains, chunks and paging are covered by the first three "Start here" documents
 - [kernel_bench_spec.md](kernel_bench_spec.md) — [spec] — Draft methodology for per-kernel timing under Nsight Compute, and the SimTests bench mode.
 - [sync_profiling_report.md](sync_profiling_report.md) — [report] — Nsight Systems trace of the Unity client: the GPU idles about half of each frame, and why.
 - [measurements/2026-12-17/README.md](measurements/2026-12-17/README.md) — [report] 2026-12-17 — Full-update timing over runs of 40 s and more, with GPU clock and power logs.
+- [measurements/2026-12-17b/README.md](measurements/2026-12-17b/README.md) — [report] 2026-12-17 — Cost of rebuilding bond addresses per update (tag dictionary, mutuality check, resolve), and of the re-sort with and without bonds; Nsight Compute logs.
 - [grid_size_benchmark.md](grid_size_benchmark.md) — [report] — Throughput sweep over 6×6, 5×5 and 4×4 chunk grids per domain, benzene and water.
 - [tracked_molecules_baseline.md](tracked_molecules_baseline.md) — [report] 2026-07-09 — Nsight Compute baseline and final result for the molecules-prep performance gate of the tracked-molecules package.
 
