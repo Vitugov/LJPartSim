@@ -75,6 +75,7 @@
 #include "scenarios/bondheat_test.h"
 #include "scenarios/bondbody_test.h"
 #include "scenarios/bonddrift_test.h"
+#include "scenarios/bondseam_test.h"
 #include "bench/kernel_bench.h"
 #include "bench/throughput_bench.h"
 
@@ -190,6 +191,8 @@ int cmd_vrambudget(int, char**) { return RunVramBudgetTest() ? 0 : 1; }
 int cmd_tracked(int, char**) { return RunTrackedTableSmoke(); }
 
 int cmd_bondstorage(int, char**) { return RunBondStorage(); }
+
+int cmd_bondseam(int, char**) { return RunBondSeam(); }
 
 int cmd_bondrupture(int, char**) { return RunBondRupture(); }
 
@@ -523,6 +526,12 @@ const char* const SMOKE_SET[] = {
 	// lattice bonds through drift/migration/paging/save-load + the bonds-ON
 	// determinism x2 (LMOL and LBND byte-identical — the D1 scope).
 	"bondstorage",
+	// A bond astride a domain seam with ONE side away (owner-confirmed
+	// SMOKE_SET entry 2026-12-17): the stayer's catalog rows stay
+	// byte-untouched and emit nothing while the partner's domain is out of
+	// the active set or evicted to disk; the exact bond set returns with it.
+	// Both directions. Full run ~3 s.
+	"bondseam",
 	// Bond dynamics (dynamics plan §B4/§C5, owner-confirmed SMOKE_SET entries
 	// 2026-07-17): the EXACT canonical-frame survivor gate + mirror +
 	// determinism (rupture), and the cooling-condensation cycle with the
@@ -654,6 +663,7 @@ const Command COMMANDS[] = {
 	{ "vrambudget",    "",                                        "VRAM budget gates (capacity from the budget; init / graphics refusal; ledger vs estimate under pans)", cmd_vrambudget },
 	{ "tracked",       "",                                        "tracked-table tripwire (addressing/migration, loss, dormancy)",       cmd_tracked },
 	{ "bondstorage",   "",                                        "bond storage lifecycle (drift/migration/paging/save-load/determinism)", cmd_bondstorage },
+	{ "bondseam",      "",                                        "bond across a domain seam with ONE side away (sleep byte-untouched; exact return; camera shift + pinned/evicted-to-disk, both directions)", cmd_bondseam },
 	{ "bondrupture",   "",                                        "bond rupture gate (exact canonical-frame survivor set + mirror + determinism)", cmd_bondrupture },
 	{ "bondformation", "",                                        "bond formation gate (cooling condensation, window/liq checks, reheat cycle)", cmd_bondformation },
 	{ "bondlatch",     "",                                        "latch stationarity (St 3/10/50 step response freezes; x2 determinism)", cmd_bondlatch },

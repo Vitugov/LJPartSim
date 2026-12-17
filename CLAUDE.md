@@ -402,7 +402,10 @@ Sim-internal includes are project-root-relative (`"core/configs/lj_config.h"`,
   constactive | genhook | rebuildproto | memcheck 6 300 | determinism 0 layout |
   determinism 50 | determinism dump ×2 + cmp (the cross-process pair) | mech 5 |
   tracked | bondstorage (bond catalog lifecycle: drift/migration/paging/
-  save-load + bonds-ON determinism ×2) | bondrupture (the exact
+  save-load + bonds-ON determinism ×2) | bondseam (a bond astride a domain
+  seam with ONE side away: rows byte-untouched while the partner is out, exact
+  return; camera shift + pinned / evicted to disk, both directions) |
+  bondrupture (the exact
   canonical-frame survivor gate + mirror + determinism) | bondformation
   (cooling condensation: window checks, the exact D1/D2 liq gates, the
   reheat cycle + meter: shortfall ≡ 0 + closed NVE) | bondlatch (latch
@@ -451,6 +454,18 @@ Sim-internal includes are project-root-relative (`"core/configs/lj_config.h"`,
   reject matrix, 1000-update stability; D/F: determinism ×2; E: removal discipline —
   same-update partner-half drops; G: BondZone seam weld + expiry in a formation-off world);
   IN SMOKE_SET (owner 2026-07-28; full run ~6 s)
+- **`bondseam`** — a bond ASTRIDE a domain seam with ONE side away (added 2026-12-17). A cold
+  auto-bonded 8×6 Water patch on the x = 0 seam (117 bonds, 11 across), formation off. Legs
+  B/C: camera shift — the away side leaves the ACTIVE set only (its page stays in VRAM). Legs
+  D/E: the stayer pinned constant-active, camera to three far stations — the away page is
+  evicted and its `.spp` file is written. While away: the stayer's catalog rows are
+  byte-identical to S0 and no partner across the seam is live; after the return: pair
+  multiset == S0, mirror halves, live partners back. NOT covered: thermal motion across the
+  seam, a horizontal / corner seam, multi-site molecules. The disk READ has no API witness —
+  only the file write is gated; check `simulation.log` for "reclaimed just-evicted page".
+  Note: `bondstorage` section D does NOT reach the disk (its return reclaims the
+  just-evicted pages); it gates leaving the active set, not a disk restore.
+  IN SMOKE_SET (owner 2026-12-17; full run ~3 s)
 - **`bondreact`** — bonds × reactions gates (A: init — formerly В7; B: IN-PLACE RUSTING —
   tag set/graph/body positions unchanged across mutations, types converted; C: products
   tagged + EXACT liq anchor on an isolated micro-pair (liq == f(e) bit-for-bit,
