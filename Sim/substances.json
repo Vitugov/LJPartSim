@@ -1,0 +1,1074 @@
+{
+  "version": 5,
+  "atoms": [
+    { "name": "CH4", "mass": 16.032, "sigma": 3.730, "epsilon": 123.16, "color": "FF8A5B", "size": 3.730 },
+    { "name": "CH3", "mass": 15.024, "sigma": 3.750, "epsilon": 81.47, "color": "FFA63D", "size": 3.750 },
+    { "name": "CH2", "mass": 14.016, "sigma": 3.950, "epsilon": 38.25, "color": "FFC24B", "size": 3.950 },
+    { "name": "Water", "mass": 18.0, "sigma": 3.166, "epsilon": 65.00, "color": "16B5C9", "size": 3.166, "bond": { "eps_B": 195.0, "alpha_bar": 6.0 } },
+    { "name": "Solid", "mass": 1000.0, "sigma": 2.556, "epsilon": 382479.00, "color": "8FBF7F", "size": 2.556 },
+    { "name": "ArCH", "mass": 13.018333, "sigma": 3.695, "epsilon": 42.00, "color": "C079C9", "size": 3.695 },
+    { "name": "H", "mass": 1.008, "sigma": 2.571, "epsilon": 18.41, "color": "5FB2E6", "size": 2.571 },
+    { "name": "P", "mass": 48.000, "sigma": 3.900, "epsilon": 40.000, "color": "8FBF7F", "size": 3.900, "bond": { "eps_B": 16000.000, "alpha_bar": 6.00 } },
+    { "name": "G", "mass": 4.000, "sigma": 2.556, "epsilon": 25.000, "color": "F1655A", "size": 2.556 },
+    { "name": "S", "mass": 12.000, "sigma": 4.4500, "epsilon": 40.000, "color": "0E9AC4", "size": 4.4500, "bond": { "eps_B": 8000.000, "alpha_bar": 6.00 } },
+    { "name": "R", "mass": 12.000, "sigma": 4.4500, "epsilon": 20.000, "color": "C079C9", "size": 4.4500, "bond": { "eps_B": 1000.000, "alpha_bar": 6.00 } },
+    { "name": "L", "mass": 12.000, "sigma": 4.4500, "epsilon": 20.000, "color": "C77D2E", "size": 4.4500, "bond": { "eps_B": 1000.000, "alpha_bar": 6.00 } },
+    { "name": "Q", "mass": 12.000, "sigma": 2.5560, "epsilon": 20.000, "color": "E86FA8", "size": 2.5560, "bond": { "eps_B": 1000.000, "alpha_bar": 6.00 } },
+    { "name": "W", "mass": 48.000, "sigma": 4.4800, "epsilon": 40.000, "color": "6E9BD0", "size": 4.4800, "bond": { "eps_B": 500000.000, "alpha_bar": 1.00 } },
+    { "name": "A", "mass": 48.000, "sigma": 4.3947, "epsilon": 40.000, "color": "8FBF7F", "size": 4.3947, "bond": { "eps_B": 500000.000, "alpha_bar": 1.00 } },
+    { "name": "B", "mass": 48.000, "sigma": 3.4376, "epsilon": 40.000, "color": "C079C9", "size": 3.4376, "bond": { "eps_B": 500000.000, "alpha_bar": 1.00 } },
+    { "name": "C", "mass": 48.000, "sigma": 2.7050, "epsilon": 40.000, "color": "D8B24A", "size": 2.7050, "bond": { "eps_B": 100000.000, "alpha_bar": 1.00 } },
+    { "name": "GearsS", "mass": 48.000, "sigma": 2.5560, "epsilon": 40.000, "color": "D66A6A", "size": 2.5560, "bond": { "eps_B": 100000.000, "alpha_bar": 1.00 } },
+    { "name": "D", "mass": 48.000, "sigma": 4.3396, "epsilon": 40.000, "color": "5FA8A0", "size": 4.3396, "bond": { "eps_B": 500000.000, "alpha_bar": 1.00 } },
+    { "name": "E", "mass": 48.000, "sigma": 4.2184, "epsilon": 40.000, "color": "8A6FC9", "size": 4.2184, "bond": { "eps_B": 100000.000, "alpha_bar": 1.00 } },
+    { "name": "F", "mass": 48.000, "sigma": 3.4038, "epsilon": 40.000, "color": "B65C9E", "size": 3.4038, "bond": { "eps_B": 100000.000, "alpha_bar": 1.00 } },
+    { "name": "GearsG", "mass": 48.000, "sigma": 3.7805, "epsilon": 40.000, "color": "8C5A32", "size": 3.7805, "bond": { "eps_B": 100000.000, "alpha_bar": 1.00 } },
+    { "name": "S23", "mass": 12.000, "sigma": 4.481220, "epsilon": 40.000, "color": "0E9AC4", "size": 4.481220, "bond": { "eps_B": 128000.000, "alpha_bar": 2.50 } },
+    { "name": "P89", "mass": 48.000, "sigma": 3.958227, "epsilon": 40.000, "color": "8FBF7F", "size": 3.958227, "bond": { "eps_B": 500000.000, "alpha_bar": 2.50 } },
+    { "name": "P23", "mass": 48.000, "sigma": 2.988038, "epsilon": 40.000, "color": "A3C98A", "size": 2.988038, "bond": { "eps_B": 500000.000, "alpha_bar": 2.50 } },
+    { "name": "H23", "mass": 12.000, "sigma": 4.3959, "epsilon": 40.000, "color": "8FBF7F", "size": 4.3959, "bond": { "eps_B": 128000.000, "alpha_bar": 2.50 } },
+    { "name": "F23", "mass": 48.000, "sigma": 2.7057, "epsilon": 40.000, "color": "D8B24A", "size": 2.7057, "bond": { "eps_B": 100000.000, "alpha_bar": 1.00 } },
+    { "name": "K23", "mass": 12.000, "sigma": 4.3939, "epsilon": 40.000, "color": "C0392B", "size": 4.3939, "bond": { "eps_B": 128000.000, "alpha_bar": 2.50 } },
+    { "name": "CoalCore", "mass": 2.000, "sigma": 3.0, "epsilon": 5.000, "color": "C9A27A", "size": 3.0 },
+    { "name": "OxyCore", "mass": 2.000, "sigma": 3.0, "epsilon": 2.000, "color": "3D8BFD", "size": 3.0 },
+    { "name": "ExhCore", "mass": 4.000, "sigma": 3.4, "epsilon": 2.000, "color": "FFFFFF", "size": 3.4 },
+    { "name": "LidCore", "mass": 4.000, "sigma": 2.988038, "epsilon": 40.000, "color": "C8D0DA", "size": 2.988038, "bond": { "eps_B": 20000.000, "alpha_bar": 2.50 } }
+  ],
+  "molecules": [
+    {
+      "name": "Ethane",
+      "momentOfInertia": 17.82,
+      "bondable": false,
+      "c": 10,
+      "color": "FF8A5B",
+      "size": 5.29,
+      "sites": [
+        { "atom": "CH3", "x": -0.77, "y": 0.0 },
+        { "atom": "CH3", "x": 0.77, "y": 0.0 }
+      ]
+    },
+    {
+      "name": "Propane",
+      "momentOfInertia": 56.88,
+      "bondable": false,
+      "c": 10,
+      "color": "FFA63D",
+      "size": 6.389,
+      "sites": [
+        { "atom": "CH2", "x": 0.0000, "y": 0.5722 },
+        { "atom": "CH3", "x": -1.2921, "y": -0.2668 },
+        { "atom": "CH3", "x": 1.2921, "y": -0.2668 }
+      ]
+    },
+    {
+      "name": "Methane",
+      "momentOfInertia": 0.0,
+      "bondable": false,
+      "c": 10,
+      "color": "FFC24B",
+      "size": 3.730,
+      "sites": [
+        { "atom": "CH4", "x": 0.0, "y": 0.0 }
+      ]
+    },
+    {
+      "name": "Water",
+      "momentOfInertia": 0.0,
+      "bondable": true,
+      "c": 10,
+      "melt_window": { "T_lo": 20.8, "T_hi": 23.4 },
+      "color": "0E9AC4",
+      "size": 3.166,
+      "sites": [
+        { "atom": "Water", "x": 0.0, "y": 0.0 }
+      ]
+    },
+    {
+      "name": "Solid",
+      "momentOfInertia": 0.0,
+      "bondable": false,
+      "c": 10,
+      "color": "8FBF7F",
+      "size": 2.556,
+      "sites": [
+        { "atom": "Solid", "x": 0.0, "y": 0.0 }
+      ]
+    },
+    {
+      "name": "Benzene",
+      "momentOfInertia": 153.1,
+      "bondable": false,
+      "c": 10,
+      "color": "C079C9",
+      "size": 6.495,
+      "sites": [
+        { "atom": "ArCH", "x": 1.40, "y": 0.0 },
+        { "atom": "ArCH", "x": 0.70, "y": 1.2124 },
+        { "atom": "ArCH", "x": -0.70, "y": 1.2124 },
+        { "atom": "ArCH", "x": -1.40, "y": 0.0 },
+        { "atom": "ArCH", "x": -0.70, "y": -1.2124 },
+        { "atom": "ArCH", "x": 0.70, "y": -1.2124 }
+      ]
+    },
+    {
+      "name": "Hydrogen",
+      "momentOfInertia": 0.0,
+      "bondable": false,
+      "c": 10,
+      "color": "5FB2E6",
+      "size": 2.571,
+      "sites": [
+        { "atom": "H", "x": 0.0, "y": 0.0 }
+      ]
+    },
+    {
+      "name": "Inert",
+      "momentOfInertia": 0.0,
+      "bondable": false,
+      "c": 10,
+      "color": "9AA0A6",
+      "size": 3.166,
+      "sites": [
+        { "atom": "Water", "x": 0.0, "y": 0.0 }
+      ]
+    },
+    {
+      "name": "Dimer",
+      "momentOfInertia": 113.7,
+      "bondable": true,
+      "c": 10,
+      "melt_window": { "T_lo": 20.8, "T_hi": 23.4 },
+      "color": "2C7FB8",
+      "size": 5.0,
+      "sites": [
+        { "atom": "Water", "x": -1.77685, "y": 0.0 },
+        { "atom": "Water", "x": 1.77685, "y": 0.0 }
+      ]
+    },
+    {
+      "name": "Part",
+      "momentOfInertia": 0.0,
+      "bondable": true,
+      "c": 10.0,
+      "melt_window": { "T_lo": 1000.00, "T_hi": 1500.00 },
+      "color": "8FBF7F",
+      "size": 3.900,
+      "sites": [
+        { "atom": "P", "x": 0.0, "y": 0.0 }
+      ]
+    },
+    {
+      "name": "PinSpline",
+      "bondable": true,
+      "c": 10.0,
+      "melt_window": { "T_lo": 1000.00, "T_hi": 1500.00 },
+      "color": "F1655A",
+      "size": 8.755,
+      "sites": [
+        { "atom": "P", "x": 4.377602, "y": 0.000000 },
+        { "atom": "P", "x": 2.188801, "y": 3.791115 },
+        { "atom": "P", "x": -2.188801, "y": 3.791115 },
+        { "atom": "P", "x": -4.377602, "y": 0.000000 },
+        { "atom": "P", "x": -2.188801, "y": -3.791115 },
+        { "atom": "P", "x": 2.188801, "y": -3.791115 },
+        { "atom": "P", "x": 0.0, "y": 0.0 }
+      ]
+    },
+    {
+      "name": "PinBearing",
+      "bondable": true,
+      "c": 10.0,
+      "melt_window": { "T_lo": 1000.00, "T_hi": 1500.00 },
+      "color": "0E9AC4",
+      "size": 8.755,
+      "sites": [
+        { "atom": "P", "x": 4.377602, "y": 0.000000 },
+        { "atom": "P", "x": 3.682673, "y": 2.366710 },
+        { "atom": "P", "x": 1.818522, "y": 3.982007 },
+        { "atom": "P", "x": -0.622998, "y": 4.333044 },
+        { "atom": "P", "x": -2.866720, "y": 3.308371 },
+        { "atom": "P", "x": -4.200278, "y": 1.233313 },
+        { "atom": "P", "x": -4.200278, "y": -1.233313 },
+        { "atom": "P", "x": -2.866720, "y": -3.308371 },
+        { "atom": "P", "x": -0.622998, "y": -4.333044 },
+        { "atom": "P", "x": 1.818522, "y": -3.982007 },
+        { "atom": "P", "x": 3.682673, "y": -2.366710 }
+      ]
+    },
+    {
+      "name": "Gas",
+      "momentOfInertia": 0.0,
+      "bondable": false,
+      "c": 1.0,
+      "color": "F1655A",
+      "size": 2.556,
+      "sites": [
+        { "atom": "G", "x": 0.0, "y": 0.0 }
+      ]
+    },
+    {
+      "name": "Piston",
+      "momentOfInertia": 0.0,
+      "bondable": true,
+      "c": 10.0,
+      "melt_window": { "T_lo": 1000.00, "T_hi": 1500.00 },
+      "color": "0E9AC4",
+      "size": 4.450,
+      "sites": [
+        { "atom": "S", "x": 0.0, "y": 0.0 }
+      ]
+    },
+    {
+      "name": "PistonMono",
+      "bondable": false,
+      "c": 10.0,
+      "color": "F1655A",
+      "size": 16.987,
+      "sites": [
+        { "atom": "S", "x": -8.49356, "y": 0.0 },
+        { "atom": "S", "x": -5.09614, "y": 0.0 },
+        { "atom": "S", "x": -1.69871, "y": 0.0 },
+        { "atom": "S", "x": 1.69871, "y": 0.0 },
+        { "atom": "S", "x": 5.09614, "y": 0.0 },
+        { "atom": "S", "x": 8.49356, "y": 0.0 },
+        { "atom": "S", "x": -8.49356, "y": -4.50000 },
+        { "atom": "S", "x": 8.49356, "y": -4.50000 },
+        { "atom": "S", "x": -8.49356, "y": -9.00000 },
+        { "atom": "S", "x": 8.49356, "y": -9.00000 }
+      ]
+    },
+    {
+      "name": "PistonH12",
+      "bondable": true,
+      "c": 100.0,
+      "melt_window": { "T_lo": 1000.00, "T_hi": 1500.00 },
+      "color": "F1655A",
+      "size": 19.980,
+      "sites": [
+        { "atom": "S", "x": -6.17043, "y": -10.68750 },
+        { "atom": "S", "x": 6.17043, "y": -8.31250 },
+        { "atom": "S", "x": -6.17043, "y": -5.93750 },
+        { "atom": "S", "x": 6.17043, "y": -3.56250 },
+        { "atom": "S", "x": -6.17043, "y": -1.18750 },
+        { "atom": "S", "x": 6.17043, "y": 1.18750 },
+        { "atom": "S", "x": -6.17043, "y": 3.56250 },
+        { "atom": "S", "x": 6.17043, "y": 5.93750 },
+        { "atom": "S", "x": -6.17043, "y": 8.31250 },
+        { "atom": "S", "x": 6.17043, "y": 10.68750 },
+        { "atom": "S", "x": -2.05681, "y": 1.18750 },
+        { "atom": "S", "x": 2.05681, "y": -1.18750 }
+      ]
+    },
+    {
+      "name": "PistonH8",
+      "bondable": true,
+      "c": 80.0,
+      "melt_window": { "T_lo": 1000.00, "T_hi": 1500.00 },
+      "color": "FFC24B",
+      "size": 12.487,
+      "sites": [
+        { "atom": "S", "x": -6.17043, "y": -5.93750 },
+        { "atom": "S", "x": 6.17043, "y": -3.56250 },
+        { "atom": "S", "x": -6.17043, "y": -1.18750 },
+        { "atom": "S", "x": 6.17043, "y": 1.18750 },
+        { "atom": "S", "x": -6.17043, "y": 3.56250 },
+        { "atom": "S", "x": 6.17043, "y": 5.93750 },
+        { "atom": "S", "x": -2.05681, "y": 1.18750 },
+        { "atom": "S", "x": 2.05681, "y": -1.18750 }
+      ]
+    },
+    {
+      "name": "PistonRod4",
+      "bondable": true,
+      "c": 40.0,
+      "melt_window": { "T_lo": 1000.00, "T_hi": 1500.00 },
+      "color": "C079C9",
+      "size": 14.985,
+      "sites": [
+        { "atom": "S", "x": -7.49243, "y": 0.0 },
+        { "atom": "S", "x": -2.49748, "y": 0.0 },
+        { "atom": "S", "x": 2.49748, "y": 0.0 },
+        { "atom": "S", "x": 7.49243, "y": 0.0 }
+      ]
+    },
+    {
+      "name": "PistonHexH",
+      "bondable": true,
+      "c": 100.0,
+      "melt_window": { "T_lo": 1000.00, "T_hi": 1500.00 },
+      "color": "16B5C9",
+      "size": 17.482,
+      "sites": [
+        { "atom": "S", "x": -6.48864, "y": -6.24370 },
+        { "atom": "S", "x": -6.48864, "y": -1.24874 },
+        { "atom": "S", "x": -6.48864, "y": 3.74622 },
+        { "atom": "S", "x": -6.48864, "y": 8.74117 },
+        { "atom": "S", "x": -2.16288, "y": 1.24874 },
+        { "atom": "S", "x": 2.16288, "y": -1.24874 },
+        { "atom": "S", "x": 6.48864, "y": -8.74117 },
+        { "atom": "S", "x": 6.48864, "y": -3.74622 },
+        { "atom": "S", "x": 6.48864, "y": 1.24874 },
+        { "atom": "S", "x": 6.48864, "y": 6.24370 }
+      ]
+    },
+    {
+      "name": "PistonTri",
+      "bondable": true,
+      "c": 30.0,
+      "melt_window": { "T_lo": 1000.00, "T_hi": 1500.00 },
+      "color": "2F7D4F",
+      "size": 5.994,
+      "sites": [
+        { "atom": "S", "x": -1.44192, "y": -2.49748 },
+        { "atom": "S", "x": -1.44192, "y": 2.49748 },
+        { "atom": "S", "x": 2.88384, "y": 0.00000 }
+      ]
+    },
+    {
+      "name": "PartTri",
+      "bondable": true,
+      "c": 30.0,
+      "melt_window": { "T_lo": 1000.00, "T_hi": 1500.00 },
+      "color": "8FBF7F",
+      "size": 5.253,
+      "sites": [
+        { "atom": "P", "x": -1.26370, "y": -2.18880 },
+        { "atom": "P", "x": -1.26370, "y": 2.18880 },
+        { "atom": "P", "x": 2.52741, "y": 0.00000 }
+      ]
+    },
+    {
+      "name": "NailPlug",
+      "bondable": true,
+      "c": 100.0,
+      "melt_window": { "T_lo": 1000.00, "T_hi": 1500.00 },
+      "color": "45403A",
+      "size": 13.133,
+      "sites": [
+        { "atom": "P", "x": -5.68667, "y": -7.66080 },
+        { "atom": "P", "x": -5.68667, "y": -3.28320 },
+        { "atom": "P", "x": -5.68667, "y": 1.09440 },
+        { "atom": "P", "x": -1.89556, "y": -5.47200 },
+        { "atom": "P", "x": -1.89556, "y": -1.09440 },
+        { "atom": "P", "x": -1.89556, "y": 3.28320 },
+        { "atom": "P", "x": 1.89556, "y": -3.28320 },
+        { "atom": "P", "x": 1.89556, "y": 1.09440 },
+        { "atom": "P", "x": 1.89556, "y": 5.47200 },
+        { "atom": "P", "x": 5.68667, "y": -1.09440 },
+        { "atom": "P", "x": 5.68667, "y": 3.28320 },
+        { "atom": "P", "x": 5.68667, "y": 7.66080 }
+      ]
+    },
+    {
+      "name": "Bearing6",
+      "bondable": true,
+      "c": 60.0,
+      "melt_window": { "T_lo": 1000.00, "T_hi": 1500.00 },
+      "color": "2F7D4F",
+      "size": 9.990,
+      "sites": [
+        { "atom": "S", "x": 4.325759, "y": 2.497478 },
+        { "atom": "S", "x": 0.000000, "y": 4.994956 },
+        { "atom": "S", "x": -4.325759, "y": 2.497478 },
+        { "atom": "S", "x": -4.325759, "y": -2.497478 },
+        { "atom": "S", "x": -0.000000, "y": -4.994956 },
+        { "atom": "S", "x": 4.325759, "y": -2.497478 }
+      ]
+    },
+    {
+      "name": "Pin1",
+      "momentOfInertia": 0.0,
+      "bondable": true,
+      "c": 10.0,
+      "melt_window": { "T_lo": 1000.00, "T_hi": 1500.00 },
+      "color": "E8833A",
+      "size": 4.450,
+      "sites": [
+        { "atom": "S", "x": 0.0, "y": 0.0 }
+      ]
+    },
+    {
+      "name": "SpringNode",
+      "momentOfInertia": 0.0,
+      "bondable": true,
+      "c": 10.0,
+      "melt_window": { "T_lo": 1000.00, "T_hi": 1500.00 },
+      "color": "C079C9",
+      "size": 4.450,
+      "sites": [
+        { "atom": "R", "x": 0.0, "y": 0.0 }
+      ]
+    },
+    {
+      "name": "LoadNode",
+      "momentOfInertia": 0.0,
+      "bondable": true,
+      "c": 10.0,
+      "melt_window": { "T_lo": 1000.00, "T_hi": 1500.00 },
+      "color": "C77D2E",
+      "size": 4.450,
+      "sites": [
+        { "atom": "L", "x": 0.0, "y": 0.0 }
+      ]
+    },
+    {
+      "name": "SpringNail",
+      "bondable": true,
+      "c": 10.0,
+      "melt_window": { "T_lo": 1000.00, "T_hi": 1500.00 },
+      "color": "6B4E71",
+      "size": 9.990,
+      "sites": [
+        { "atom": "R", "x": 4.994956, "y": 0.000000 },
+        { "atom": "R", "x": 2.497478, "y": 4.325759 },
+        { "atom": "R", "x": -2.497478, "y": 4.325759 },
+        { "atom": "R", "x": -4.994956, "y": 0.000000 },
+        { "atom": "R", "x": -2.497478, "y": -4.325759 },
+        { "atom": "R", "x": 2.497478, "y": -4.325759 },
+        { "atom": "R", "x": 0.0, "y": 0.0 }
+      ]
+    },
+    {
+      "name": "SpringNail3",
+      "bondable": true,
+      "c": 10.0,
+      "melt_window": { "T_lo": 1000.00, "T_hi": 1500.00 },
+      "color": "6B4E71",
+      "size": 9.990,
+      "sites": [
+        { "atom": "R", "x": -4.994956, "y": 0.0 },
+        { "atom": "R", "x": 0.0, "y": 0.0 },
+        { "atom": "R", "x": 4.994956, "y": 0.0 }
+      ]
+    },
+    {
+      "name": "LoadBar3",
+      "bondable": true,
+      "c": 10.0,
+      "melt_window": { "T_lo": 1000.00, "T_hi": 1500.00 },
+      "color": "C77D2E",
+      "size": 9.990,
+      "sites": [
+        { "atom": "L", "x": -4.994956, "y": 0.0 },
+        { "atom": "L", "x": 0.0, "y": 0.0 },
+        { "atom": "L", "x": 4.994956, "y": 0.0 }
+      ]
+    },
+    {
+      "name": "SpringCore",
+      "momentOfInertia": 0.0,
+      "bondable": true,
+      "c": 10.0,
+      "melt_window": { "T_lo": 1000.00, "T_hi": 1500.00 },
+      "color": "E86FA8",
+      "size": 2.556,
+      "sites": [
+        { "atom": "Q", "x": 0.0, "y": 0.0 }
+      ]
+    },
+    {
+      "name": "SpringNail4",
+      "bondable": true,
+      "c": 10.0,
+      "melt_window": { "T_lo": 1000.00, "T_hi": 1500.00 },
+      "color": "6B4E71",
+      "size": 14.985,
+      "sites": [
+        { "atom": "R", "x": -7.492434, "y": 0.0 },
+        { "atom": "R", "x": -2.497478, "y": 0.0 },
+        { "atom": "R", "x": 2.497478, "y": 0.0 },
+        { "atom": "R", "x": 7.492434, "y": 0.0 }
+      ]
+    },
+    {
+      "name": "LoadBar4",
+      "bondable": true,
+      "c": 10.0,
+      "melt_window": { "T_lo": 1000.00, "T_hi": 1500.00 },
+      "color": "C77D2E",
+      "size": 14.985,
+      "sites": [
+        { "atom": "L", "x": -7.492434, "y": 0.0 },
+        { "atom": "L", "x": -2.497478, "y": 0.0 },
+        { "atom": "L", "x": 2.497478, "y": 0.0 },
+        { "atom": "L", "x": 7.492434, "y": 0.0 }
+      ]
+    },
+    {
+      "name": "LoadBar2",
+      "bondable": true,
+      "c": 10.0,
+      "melt_window": { "T_lo": 1000.00, "T_hi": 1500.00 },
+      "color": "C77D2E",
+      "size": 4.995,
+      "sites": [
+        { "atom": "L", "x": -2.497478, "y": 0.0 },
+        { "atom": "L", "x": 2.497478, "y": 0.0 }
+      ]
+    },
+    {
+      "name": "PlungerCap",
+      "bondable": false,
+      "c": 10.0,
+      "color": "A8CF8E",
+      "size": 17.303,
+      "sites": [
+        { "atom": "S", "x": 0.0, "y": 0.0 },
+        { "atom": "S", "x": -4.325759, "y": -2.497478 },
+        { "atom": "S", "x": 4.325759, "y": -2.497478 },
+        { "atom": "S", "x": -8.651518, "y": -4.994956 },
+        { "atom": "S", "x": 8.651518, "y": -4.994956 }
+      ]
+    },
+    {
+      "name": "CamHub",
+      "bondable": false,
+      "c": 100.0,
+      "color": "2F5D34",
+      "size": 24.975,
+      "sites": [
+        { "atom": "S", "x": 0.000000, "y": 0.000000 },
+        { "atom": "S", "x": 0.000000, "y": 4.994956 },
+        { "atom": "S", "x": 0.000000, "y": 9.989912 },
+        { "atom": "S", "x": 0.000000, "y": -4.994956 },
+        { "atom": "S", "x": 0.000000, "y": -9.989912 },
+        { "atom": "S", "x": -4.325759, "y": 2.497478 },
+        { "atom": "S", "x": -4.325759, "y": -2.497478 },
+        { "atom": "S", "x": 4.325759, "y": -2.497478 },
+        { "atom": "S", "x": 4.325759, "y": -7.492434 },
+        { "atom": "S", "x": 8.651518, "y": 0.000000 },
+        { "atom": "S", "x": -8.651518, "y": 0.000000 }
+      ]
+    },
+    {
+      "name": "CamNoseA",
+      "bondable": true,
+      "c": 30.0,
+      "melt_window": { "T_lo": 4.00, "T_hi": 12.00 },
+      "color": "2F5D34",
+      "size": 24.975,
+      "sites": [
+        { "atom": "S", "x": 4.325759, "y": -4.994956 },
+        { "atom": "S", "x": 0.000000, "y": -2.497478 },
+        { "atom": "S", "x": -4.325759, "y": 4.994956 }
+      ]
+    },
+    {
+      "name": "CamNoseB",
+      "bondable": true,
+      "c": 70.0,
+      "melt_window": { "T_lo": 4.00, "T_hi": 12.00 },
+      "color": "2F5D34",
+      "size": 24.975,
+      "sites": [
+        { "atom": "S", "x": 5.407199, "y": 9.989912 },
+        { "atom": "S", "x": 5.407199, "y": 4.994956 },
+        { "atom": "S", "x": 5.407199, "y": 0.000000 },
+        { "atom": "S", "x": 5.407199, "y": -4.994956 },
+        { "atom": "S", "x": 5.407199, "y": -9.989912 },
+        { "atom": "S", "x": -3.244319, "y": -9.989912 },
+        { "atom": "S", "x": -7.570078, "y": -7.492434 }
+      ]
+    },
+    {
+      "name": "CamNoseC",
+      "bondable": true,
+      "c": 60.0,
+      "melt_window": { "T_lo": 4.00, "T_hi": 12.00 },
+      "color": "2F5D34",
+      "size": 24.975,
+      "sites": [
+        { "atom": "S", "x": 0.000000, "y": 4.994956 },
+        { "atom": "S", "x": -4.325759, "y": 7.492434 },
+        { "atom": "S", "x": 0.000000, "y": 0.000000 },
+        { "atom": "S", "x": 0.000000, "y": -4.994956 },
+        { "atom": "S", "x": 4.325759, "y": -2.497478 },
+        { "atom": "S", "x": 4.325759, "y": -7.492434 }
+      ]
+    },
+    {
+      "name": "GearRim",
+      "momentOfInertia": 0.0,
+      "bondable": true,
+      "c": 10.0,
+      "melt_window": { "T_lo": 1000.00, "T_hi": 1500.00 },
+      "color": "6E9BD0",
+      "size": 4.4800,
+      "sites": [
+        { "atom": "W", "x": 0.0, "y": 0.0 }
+      ]
+    },
+    {
+      "name": "GearTooth",
+      "momentOfInertia": 0.0,
+      "bondable": true,
+      "c": 10.0,
+      "melt_window": { "T_lo": 1000.00, "T_hi": 1500.00 },
+      "color": "E0963C",
+      "size": 4.4800,
+      "sites": [
+        { "atom": "W", "x": 0.0, "y": 0.0 }
+      ]
+    },
+    {
+      "name": "GearHexA",
+      "momentOfInertia": 0.0,
+      "bondable": true,
+      "c": 10.0,
+      "melt_window": { "T_lo": 1000.00, "T_hi": 1500.00 },
+      "color": "8FBF7F",
+      "size": 4.3947,
+      "sites": [
+        { "atom": "A", "x": 0.0, "y": 0.0 }
+      ]
+    },
+    {
+      "name": "GearHexB",
+      "momentOfInertia": 0.0,
+      "bondable": true,
+      "c": 10.0,
+      "melt_window": { "T_lo": 1000.00, "T_hi": 1500.00 },
+      "color": "C079C9",
+      "size": 3.4376,
+      "sites": [
+        { "atom": "B", "x": 0.0, "y": 0.0 }
+      ]
+    },
+    {
+      "name": "GearFillC",
+      "momentOfInertia": 0.0,
+      "bondable": true,
+      "c": 10.0,
+      "melt_window": { "T_lo": 1000.00, "T_hi": 1500.00 },
+      "color": "D8B24A",
+      "size": 2.7050,
+      "sites": [
+        { "atom": "C", "x": 0.0, "y": 0.0 }
+      ]
+    },
+    {
+      "name": "GearFillS",
+      "momentOfInertia": 0.0,
+      "bondable": true,
+      "c": 10.0,
+      "melt_window": { "T_lo": 1000.00, "T_hi": 1500.00 },
+      "color": "D66A6A",
+      "size": 2.5560,
+      "sites": [
+        { "atom": "GearsS", "x": 0.0, "y": 0.0 }
+      ]
+    },
+    {
+      "name": "GearRotor",
+      "bondable": true,
+      "c": 100.0,
+      "melt_window": { "T_lo": 1000.00, "T_hi": 1500.00 },
+      "color": "45403A",
+      "size": 17.0880,
+      "sites": [
+        { "atom": "A", "x": 0.0, "y": 0.0 },
+        { "atom": "A", "x": 4.932884, "y": 0.000000 },
+        { "atom": "A", "x": 7.399326, "y": 4.272003 },
+        { "atom": "A", "x": 2.466442, "y": 4.272003 },
+        { "atom": "A", "x": 0.000000, "y": 8.544006 },
+        { "atom": "A", "x": -2.466442, "y": 4.272003 },
+        { "atom": "A", "x": -7.399326, "y": 4.272003 },
+        { "atom": "A", "x": -4.932884, "y": 0.000000 },
+        { "atom": "A", "x": -7.399326, "y": -4.272003 },
+        { "atom": "A", "x": -2.466442, "y": -4.272003 },
+        { "atom": "A", "x": -0.000000, "y": -8.544006 },
+        { "atom": "A", "x": 2.466442, "y": -4.272003 },
+        { "atom": "A", "x": 7.399326, "y": -4.272003 }
+      ]
+    },
+    {
+      "name": "GearRotor6",
+      "bondable": true,
+      "c": 70.0,
+      "melt_window": { "T_lo": 1000.00, "T_hi": 1500.00 },
+      "color": "45403A",
+      "size": 10.0573,
+      "sites": [
+        { "atom": "W", "x": 0.0, "y": 0.0 },
+        { "atom": "W", "x": 5.028630, "y": 0.000000 },
+        { "atom": "W", "x": 2.514315, "y": 4.354921 },
+        { "atom": "W", "x": -2.514315, "y": 4.354921 },
+        { "atom": "W", "x": -5.028630, "y": 0.000000 },
+        { "atom": "W", "x": -2.514315, "y": -4.354921 },
+        { "atom": "W", "x": 2.514315, "y": -4.354921 }
+      ]
+    },
+    {
+      "name": "GearRotor3",
+      "bondable": true,
+      "c": 40.0,
+      "melt_window": { "T_lo": 1000.00, "T_hi": 1500.00 },
+      "color": "45403A",
+      "size": 10.0573,
+      "sites": [
+        { "atom": "W", "x": 0.0, "y": 0.0 },
+        { "atom": "W", "x": 5.028630, "y": 0.0 },
+        { "atom": "W", "x": -2.514315, "y": 4.354921 },
+        { "atom": "W", "x": -2.514315, "y": -4.354921 }
+      ]
+    },
+    {
+      "name": "GearHexD",
+      "momentOfInertia": 0.0,
+      "bondable": true,
+      "c": 10.0,
+      "melt_window": { "T_lo": 1000.00, "T_hi": 1500.00 },
+      "color": "5FA8A0",
+      "size": 4.3396,
+      "sites": [
+        { "atom": "D", "x": 0.0, "y": 0.0 }
+      ]
+    },
+    {
+      "name": "GearRotorD",
+      "bondable": true,
+      "c": 100.0,
+      "melt_window": { "T_lo": 1000.00, "T_hi": 1500.00 },
+      "color": "45403A",
+      "size": 16.8738,
+      "sites": [
+        { "atom": "D", "x": 0.0, "y": 0.0 },
+        { "atom": "D", "x": 4.871036, "y": 0.000000 },
+        { "atom": "D", "x": 7.306554, "y": 4.218441 },
+        { "atom": "D", "x": 2.435518, "y": 4.218441 },
+        { "atom": "D", "x": 0.000000, "y": 8.436882 },
+        { "atom": "D", "x": -2.435518, "y": 4.218441 },
+        { "atom": "D", "x": -7.306554, "y": 4.218441 },
+        { "atom": "D", "x": -4.871036, "y": 0.000000 },
+        { "atom": "D", "x": -7.306554, "y": -4.218441 },
+        { "atom": "D", "x": -2.435518, "y": -4.218441 },
+        { "atom": "D", "x": -0.000000, "y": -8.436882 },
+        { "atom": "D", "x": 2.435518, "y": -4.218441 },
+        { "atom": "D", "x": 7.306554, "y": -4.218441 }
+      ]
+    },
+    {
+      "name": "GearProp1",
+      "momentOfInertia": 0.0,
+      "bondable": true,
+      "c": 10.0,
+      "melt_window": { "T_lo": 1000.00, "T_hi": 1500.00 },
+      "color": "8A6FC9",
+      "size": 4.2184,
+      "sites": [
+        { "atom": "E", "x": 0.0, "y": 0.0 }
+      ]
+    },
+    {
+      "name": "GearProp2",
+      "momentOfInertia": 0.0,
+      "bondable": true,
+      "c": 10.0,
+      "melt_window": { "T_lo": 1000.00, "T_hi": 1500.00 },
+      "color": "B65C9E",
+      "size": 3.4038,
+      "sites": [
+        { "atom": "F", "x": 0.0, "y": 0.0 }
+      ]
+    },
+    {
+      "name": "GearProp0",
+      "momentOfInertia": 0.0,
+      "bondable": true,
+      "c": 10.0,
+      "melt_window": { "T_lo": 1000.00, "T_hi": 1500.00 },
+      "color": "8C5A32",
+      "size": 3.7805,
+      "sites": [
+        { "atom": "GearsG", "x": 0.0, "y": 0.0 }
+      ]
+    },
+    {
+      "name": "GearRotorW",
+      "bondable": true,
+      "c": 100.0,
+      "melt_window": { "T_lo": 1000.00, "T_hi": 1500.00 },
+      "color": "45403A",
+      "size": 17.4197,
+      "sites": [
+        { "atom": "W", "x": 0.0, "y": 0.0 },
+        { "atom": "W", "x": 5.028630, "y": 0.000000 },
+        { "atom": "W", "x": 7.542945, "y": 4.354921 },
+        { "atom": "W", "x": 2.514315, "y": 4.354921 },
+        { "atom": "W", "x": 0.000000, "y": 8.709843 },
+        { "atom": "W", "x": -2.514315, "y": 4.354921 },
+        { "atom": "W", "x": -7.542945, "y": 4.354921 },
+        { "atom": "W", "x": -5.028630, "y": 0.000000 },
+        { "atom": "W", "x": -7.542945, "y": -4.354921 },
+        { "atom": "W", "x": -2.514315, "y": -4.354921 },
+        { "atom": "W", "x": -0.000000, "y": -8.709843 },
+        { "atom": "W", "x": 2.514315, "y": -4.354921 },
+        { "atom": "W", "x": 7.542945, "y": -4.354921 }
+      ]
+    },
+    {
+      "name": "Piston23",
+      "momentOfInertia": 0.0,
+      "bondable": true,
+      "c": 10.0,
+      "melt_window": { "T_lo": 1000.00, "T_hi": 1500.00 },
+      "color": "0E9AC4",
+      "size": 4.481220,
+      "sites": [
+        { "atom": "S23", "x": 0.0, "y": 0.0 }
+      ]
+    },
+    {
+      "name": "Part89",
+      "momentOfInertia": 0.0,
+      "bondable": true,
+      "c": 10.0,
+      "melt_window": { "T_lo": 1000.00, "T_hi": 1500.00 },
+      "color": "8FBF7F",
+      "size": 3.958227,
+      "sites": [
+        { "atom": "P89", "x": 0.0, "y": 0.0 }
+      ]
+    },
+    {
+      "name": "Bearing6_23",
+      "bondable": true,
+      "c": 60.0,
+      "melt_window": { "T_lo": 1000.00, "T_hi": 1500.00 },
+      "color": "2F7D4F",
+      "size": 10.060,
+      "sites": [
+        { "atom": "S23", "x": 4.356108, "y": 2.515000 },
+        { "atom": "S23", "x": 0.000000, "y": 5.030000 },
+        { "atom": "S23", "x": -4.356108, "y": 2.515000 },
+        { "atom": "S23", "x": -4.356108, "y": -2.515000 },
+        { "atom": "S23", "x": -0.000000, "y": -5.030000 },
+        { "atom": "S23", "x": 4.356108, "y": -2.515000 }
+      ]
+    },
+    {
+      "name": "Pin1_23",
+      "momentOfInertia": 0.0,
+      "bondable": true,
+      "c": 10.0,
+      "melt_window": { "T_lo": 1000.00, "T_hi": 1500.00 },
+      "color": "E8833A",
+      "size": 4.481220,
+      "sites": [
+        { "atom": "S23", "x": 0.0, "y": 0.0 }
+      ]
+    },
+    {
+      "name": "PinSpline89",
+      "bondable": true,
+      "c": 10.0,
+      "melt_window": { "T_lo": 1000.00, "T_hi": 1500.00 },
+      "color": "F1655A",
+      "size": 8.886,
+      "sites": [
+        { "atom": "P89", "x": 4.442960, "y": 0.000000 },
+        { "atom": "P89", "x": 2.221480, "y": 3.847716 },
+        { "atom": "P89", "x": -2.221480, "y": 3.847716 },
+        { "atom": "P89", "x": -4.442960, "y": 0.000000 },
+        { "atom": "P89", "x": -2.221480, "y": -3.847716 },
+        { "atom": "P89", "x": 2.221480, "y": -3.847716 },
+        { "atom": "P89", "x": 0.0, "y": 0.0 }
+      ]
+    },
+    {
+      "name": "Part23",
+      "momentOfInertia": 0.0,
+      "bondable": true,
+      "c": 10.0,
+      "melt_window": { "T_lo": 1000.00, "T_hi": 1500.00 },
+      "color": "A3C98A",
+      "size": 2.988038,
+      "sites": [
+        { "atom": "P23", "x": 0.0, "y": 0.0 }
+      ]
+    },
+    {
+      "name": "PinSpline23",
+      "bondable": true,
+      "c": 10.0,
+      "melt_window": { "T_lo": 1000.00, "T_hi": 1500.00 },
+      "color": "F1655A",
+      "size": 6.708,
+      "sites": [
+        { "atom": "P23", "x": 3.353959, "y": 0.000000 },
+        { "atom": "P23", "x": 1.676979, "y": 2.904614 },
+        { "atom": "P23", "x": -1.676979, "y": 2.904614 },
+        { "atom": "P23", "x": -3.353959, "y": 0.000000 },
+        { "atom": "P23", "x": -1.676979, "y": -2.904614 },
+        { "atom": "P23", "x": 1.676979, "y": -2.904614 },
+        { "atom": "P23", "x": 0.0, "y": 0.0 }
+      ]
+    },
+    {
+      "name": "Rotor13_23",
+      "bondable": true,
+      "c": 100.0,
+      "melt_window": { "T_lo": 1000.00, "T_hi": 1500.00 },
+      "color": "45403A",
+      "size": 17.4244,
+      "sites": [
+        { "atom": "S23", "x": 0.000000, "y": 0.000000 },
+        { "atom": "S23", "x": 5.030000, "y": 0.000000 },
+        { "atom": "S23", "x": 2.515000, "y": 4.356108 },
+        { "atom": "S23", "x": -2.515000, "y": 4.356108 },
+        { "atom": "S23", "x": -5.030000, "y": 0.000000 },
+        { "atom": "S23", "x": -2.515000, "y": -4.356108 },
+        { "atom": "S23", "x": 2.515000, "y": -4.356108 },
+        { "atom": "S23", "x": 7.545000, "y": 4.356108 },
+        { "atom": "S23", "x": 0.000000, "y": 8.712216 },
+        { "atom": "S23", "x": -7.545000, "y": 4.356108 },
+        { "atom": "S23", "x": -7.545000, "y": -4.356108 },
+        { "atom": "S23", "x": -0.000000, "y": -8.712216 },
+        { "atom": "S23", "x": 7.545000, "y": -4.356108 }
+      ]
+    },
+    {
+      "name": "Rotor3_23",
+      "bondable": true,
+      "c": 40.0,
+      "melt_window": { "T_lo": 1000.00, "T_hi": 1500.00 },
+      "color": "45403A",
+      "size": 10.0600,
+      "sites": [
+        { "atom": "S23", "x": 0.000000, "y": 0.000000 },
+        { "atom": "S23", "x": 5.030000, "y": 0.000000 },
+        { "atom": "S23", "x": -2.515000, "y": 4.356108 },
+        { "atom": "S23", "x": -2.515000, "y": -4.356108 }
+      ]
+    },
+    {
+      "name": "GearHex23",
+      "momentOfInertia": 0.0,
+      "bondable": true,
+      "c": 10.0,
+      "melt_window": { "T_lo": 1000.00, "T_hi": 1500.00 },
+      "color": "8FBF7F",
+      "size": 4.3959,
+      "sites": [
+        { "atom": "H23", "x": 0.0, "y": 0.0 }
+      ]
+    },
+    {
+      "name": "GearFill23",
+      "momentOfInertia": 0.0,
+      "bondable": true,
+      "c": 10.0,
+      "melt_window": { "T_lo": 1000.00, "T_hi": 1500.00 },
+      "color": "D8B24A",
+      "size": 2.7057,
+      "sites": [
+        { "atom": "F23", "x": 0.0, "y": 0.0 }
+      ]
+    },
+    {
+      "name": "Rotor13H_23",
+      "bondable": true,
+      "c": 100.0,
+      "melt_window": { "T_lo": 1000.00, "T_hi": 1500.00 },
+      "color": "45403A",
+      "size": 17.0927,
+      "sites": [
+        { "atom": "H23", "x": 0.000000, "y": 0.000000 },
+        { "atom": "H23", "x": 4.934231, "y": 0.000000 },
+        { "atom": "H23", "x": 2.467115, "y": 4.273169 },
+        { "atom": "H23", "x": -2.467115, "y": 4.273169 },
+        { "atom": "H23", "x": -4.934231, "y": 0.000000 },
+        { "atom": "H23", "x": -2.467115, "y": -4.273169 },
+        { "atom": "H23", "x": 2.467115, "y": -4.273169 },
+        { "atom": "H23", "x": 7.401346, "y": 4.273169 },
+        { "atom": "H23", "x": 0.000000, "y": 8.546339 },
+        { "atom": "H23", "x": -7.401346, "y": 4.273169 },
+        { "atom": "H23", "x": -7.401346, "y": -4.273169 },
+        { "atom": "H23", "x": -0.000000, "y": -8.546339 },
+        { "atom": "H23", "x": 7.401346, "y": -4.273169 }
+      ]
+    },
+    {
+      "name": "Chain23",
+      "momentOfInertia": 0.0,
+      "bondable": true,
+      "c": 10.0,
+      "melt_window": { "T_lo": 1000.00, "T_hi": 1500.00 },
+      "color": "C0392B",
+      "size": 4.3939,
+      "sites": [
+        { "atom": "K23", "x": 0.0, "y": 0.0 }
+      ]
+    },
+    {
+      "name": "Coal",
+      "chemicalEnergy": 300.0,
+      "momentOfInertia": 0.0,
+      "bondable": false,
+      "c": 1.0,
+      "color": "C9A27A",
+      "size": 3.0,
+      "sites": [
+        { "atom": "CoalCore", "x": 0.0, "y": 0.0 }
+      ]
+    },
+    {
+      "name": "Oxygen",
+      "momentOfInertia": 0.0,
+      "bondable": false,
+      "c": 1.0,
+      "color": "3D8BFD",
+      "size": 3.0,
+      "sites": [
+        { "atom": "OxyCore", "x": 0.0, "y": 0.0 }
+      ]
+    },
+    {
+      "name": "Exhaust",
+      "momentOfInertia": 0.0,
+      "bondable": false,
+      "c": 1.0,
+      "color": "FFFFFF",
+      "size": 3.4,
+      "sites": [
+        { "atom": "ExhCore", "x": 0.0, "y": 0.0 }
+      ]
+    },
+    {
+      "name": "Firebrick",
+      "momentOfInertia": 0.0,
+      "bondable": true,
+      "c": 0.5,
+      "melt_window": { "T_lo": 2500.00, "T_hi": 3000.00 },
+      "color": "7A6A5E",
+      "size": 2.988038,
+      "sites": [
+        { "atom": "P23", "x": 0.0, "y": 0.0 }
+      ]
+    },
+    {
+      "name": "HeatPlate",
+      "momentOfInertia": 0.0,
+      "bondable": true,
+      "c": 1.0,
+      "melt_window": { "T_lo": 2500.00, "T_hi": 3000.00 },
+      "color": "B87333",
+      "size": 2.988038,
+      "sites": [
+        { "atom": "P23", "x": 0.0, "y": 0.0 }
+      ]
+    },
+    {
+      "name": "Lid",
+      "momentOfInertia": 0.0,
+      "bondable": true,
+      "c": 1.0,
+      "melt_window": { "T_lo": 2500.00, "T_hi": 3000.00 },
+      "color": "C8D0DA",
+      "size": 2.988038,
+      "sites": [
+        { "atom": "LidCore", "x": 0.0, "y": 0.0 }
+      ]
+    }
+  ]
+}

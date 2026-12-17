@@ -1,0 +1,379 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="common">
+      <UniqueIdentifier>{8f4a2c1d-3b6e-4a90-9c2f-51d7e8b0a341}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="scenarios">
+      <UniqueIdentifier>{c2d91b7a-64f0-4e28-b3a5-0e97c4d612f8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="bench">
+      <UniqueIdentifier>{5e70d3f2-a814-4c6b-92e1-7bf30a58c96d}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="scenarios\substances_test.cpp">
+      <Filter>scenarios</Filter>
+    </ClCompile>
+    <ClCompile Include="scenarios\rebuildproto_test.cpp">
+      <Filter>scenarios</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <CudaCompile Include="common\scenario_utils.cu">
+      <Filter>common</Filter>
+    </CudaCompile>
+    <CudaCompile Include="scenarios\stress_test.cu">
+      <Filter>scenarios</Filter>
+    </CudaCompile>
+    <CudaCompile Include="scenarios\saveload_test.cu">
+      <Filter>scenarios</Filter>
+    </CudaCompile>
+    <CudaCompile Include="scenarios\playpause_test.cu">
+      <Filter>scenarios</Filter>
+    </CudaCompile>
+    <CudaCompile Include="scenarios\constactive_test.cu">
+      <Filter>scenarios</Filter>
+    </CudaCompile>
+    <CudaCompile Include="scenarios\vrambudget_test.cu">
+      <Filter>scenarios</Filter>
+    </CudaCompile>
+    <CudaCompile Include="scenarios\tracked_table_test.cu">
+      <Filter>scenarios</Filter>
+    </CudaCompile>
+    <CudaCompile Include="scenarios\bondstorage_test.cu">
+      <Filter>scenarios</Filter>
+    </CudaCompile>
+    <CudaCompile Include="scenarios\bondrupture_test.cu">
+      <Filter>scenarios</Filter>
+    </CudaCompile>
+    <CudaCompile Include="scenarios\bondphys_test.cu">
+      <Filter>scenarios</Filter>
+    </CudaCompile>
+    <CudaCompile Include="scenarios\demo_test.cu">
+      <Filter>scenarios</Filter>
+    </CudaCompile>
+    <CudaCompile Include="scenarios\solidauth_test.cu">
+      <Filter>scenarios</Filter>
+    </CudaCompile>
+    <CudaCompile Include="scenarios\spawnskin_test.cu">
+      <Filter>scenarios</Filter>
+    </CudaCompile>
+    <CudaCompile Include="scenarios\bondreact_test.cu">
+      <Filter>scenarios</Filter>
+    </CudaCompile>
+    <CudaCompile Include="scenarios\bondinherit_test.cu">
+      <Filter>scenarios</Filter>
+    </CudaCompile>
+    <CudaCompile Include="scenarios\pauseinv_test.cu">
+      <Filter>scenarios</Filter>
+    </CudaCompile>
+    <CudaCompile Include="scenarios\spark_test.cu">
+      <Filter>scenarios</Filter>
+    </CudaCompile>
+    <CudaCompile Include="scenarios\zones_test.cu">
+      <Filter>scenarios</Filter>
+    </CudaCompile>
+    <CudaCompile Include="scenarios\palette_test.cu">
+      <Filter>scenarios</Filter>
+    </CudaCompile>
+    <CudaCompile Include="scenarios\layerdisplay_test.cu">
+      <Filter>scenarios</Filter>
+    </CudaCompile>
+    <CudaCompile Include="scenarios\bondvis_test.cu">
+      <Filter>scenarios</Filter>
+    </CudaCompile>
+    <CudaCompile Include="scenarios\engine_test.cu">
+      <Filter>scenarios</Filter>
+    </CudaCompile>
+    <CudaCompile Include="scenarios\gears_test.cu">
+      <Filter>scenarios</Filter>
+    </CudaCompile>
+    <CudaCompile Include="scenarios\steam_test.cu">
+      <Filter>scenarios</Filter>
+    </CudaCompile>
+    <CudaCompile Include="scenarios\bondheat_test.cu">
+      <Filter>scenarios</Filter>
+    </CudaCompile>
+    <CudaCompile Include="scenarios\bondformation_test.cu">
+      <Filter>scenarios</Filter>
+    </CudaCompile>
+    <CudaCompile Include="scenarios\bondlatch_test.cu">
+      <Filter>scenarios</Filter>
+    </CudaCompile>
+    <CudaCompile Include="scenarios\bondbody_test.cu">
+      <Filter>scenarios</Filter>
+    </CudaCompile>
+    <CudaCompile Include="scenarios\bonddrift_test.cu">
+      <Filter>scenarios</Filter>
+    </CudaCompile>
+    <CudaCompile Include="scenarios\energyledger_test.cu">
+      <Filter>scenarios</Filter>
+    </CudaCompile>
+    <CudaCompile Include="scenarios\energymeter_test.cu">
+      <Filter>scenarios</Filter>
+    </CudaCompile>
+    <CudaCompile Include="scenarios\fissioncal_test.cu">
+      <Filter>scenarios</Filter>
+    </CudaCompile>
+    <CudaCompile Include="scenarios\betascan_test.cu">
+      <Filter>scenarios</Filter>
+    </CudaCompile>
+    <CudaCompile Include="scenarios\thermo_test.cu">
+      <Filter>scenarios</Filter>
+    </CudaCompile>
+    <CudaCompile Include="scenarios\gravity_smoke_test.cu">
+      <Filter>scenarios</Filter>
+    </CudaCompile>
+    <CudaCompile Include="scenarios\q16_test.cu">
+      <Filter>scenarios</Filter>
+    </CudaCompile>
+    <CudaCompile Include="scenarios\shmem_test.cu">
+      <Filter>scenarios</Filter>
+    </CudaCompile>
+    <CudaCompile Include="scenarios\memcheck_test.cu">
+      <Filter>scenarios</Filter>
+    </CudaCompile>
+    <CudaCompile Include="scenarios\ljfuse_test.cu">
+      <Filter>scenarios</Filter>
+    </CudaCompile>
+    <CudaCompile Include="scenarios\genhook_test.cu">
+      <Filter>scenarios</Filter>
+    </CudaCompile>
+    <CudaCompile Include="scenarios\determinism_test.cu">
+      <Filter>scenarios</Filter>
+    </CudaCompile>
+    <CudaCompile Include="scenarios\golden_test.cu">
+      <Filter>scenarios</Filter>
+    </CudaCompile>
+    <CudaCompile Include="scenarios\saveloadeq_test.cu">
+      <Filter>scenarios</Filter>
+    </CudaCompile>
+    <CudaCompile Include="scenarios\fields_test.cu">
+      <Filter>scenarios</Filter>
+    </CudaCompile>
+    <CudaCompile Include="scenarios\gravity_test.cu">
+      <Filter>scenarios</Filter>
+    </CudaCompile>
+    <CudaCompile Include="scenarios\coulomb_test.cu">
+      <Filter>scenarios</Filter>
+    </CudaCompile>
+    <CudaCompile Include="scenarios\reactions_test.cu">
+      <Filter>scenarios</Filter>
+    </CudaCompile>
+    <CudaCompile Include="scenarios\openworld_test.cu">
+      <Filter>scenarios</Filter>
+    </CudaCompile>
+    <CudaCompile Include="scenarios\twolayer_test.cu">
+      <Filter>scenarios</Filter>
+    </CudaCompile>
+    <CudaCompile Include="scenarios\mech_test.cu">
+      <Filter>scenarios</Filter>
+    </CudaCompile>
+    <CudaCompile Include="bench\kernel_bench.cu">
+      <Filter>bench</Filter>
+    </CudaCompile>
+    <CudaCompile Include="bench\throughput_bench.cu">
+      <Filter>bench</Filter>
+    </CudaCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="harness.h" />
+    <ClInclude Include="common\scenario_utils.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="common\worldgen_json.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="common\dump_formats.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="common\bond_dump.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="common\lmol_compare.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="scenarios\determinism_test.h">
+      <Filter>scenarios</Filter>
+    </ClInclude>
+    <ClInclude Include="scenarios\golden_test.h">
+      <Filter>scenarios</Filter>
+    </ClInclude>
+    <ClInclude Include="scenarios\saveloadeq_test.h">
+      <Filter>scenarios</Filter>
+    </ClInclude>
+    <ClInclude Include="scenarios\stress_test.h">
+      <Filter>scenarios</Filter>
+    </ClInclude>
+    <ClInclude Include="scenarios\saveload_test.h">
+      <Filter>scenarios</Filter>
+    </ClInclude>
+    <ClInclude Include="scenarios\playpause_test.h">
+      <Filter>scenarios</Filter>
+    </ClInclude>
+    <ClInclude Include="scenarios\constactive_test.h">
+      <Filter>scenarios</Filter>
+    </ClInclude>
+    <ClInclude Include="scenarios\vrambudget_test.h">
+      <Filter>scenarios</Filter>
+    </ClInclude>
+    <ClInclude Include="scenarios\tracked_table_test.h">
+      <Filter>scenarios</Filter>
+    </ClInclude>
+    <ClInclude Include="scenarios\bondstorage_test.h">
+      <Filter>scenarios</Filter>
+    </ClInclude>
+    <ClInclude Include="scenarios\bondrupture_test.h">
+      <Filter>scenarios</Filter>
+    </ClInclude>
+    <ClInclude Include="scenarios\bondphys_test.h">
+      <Filter>scenarios</Filter>
+    </ClInclude>
+    <ClInclude Include="scenarios\demo_test.h">
+      <Filter>scenarios</Filter>
+    </ClInclude>
+    <ClInclude Include="scenarios\solidauth_test.h">
+      <Filter>scenarios</Filter>
+    </ClInclude>
+    <ClInclude Include="scenarios\spawnskin_test.h">
+      <Filter>scenarios</Filter>
+    </ClInclude>
+    <ClInclude Include="scenarios\bondreact_test.h">
+      <Filter>scenarios</Filter>
+    </ClInclude>
+    <ClInclude Include="scenarios\bondinherit_test.h">
+      <Filter>scenarios</Filter>
+    </ClInclude>
+    <ClInclude Include="scenarios\pauseinv_test.h">
+      <Filter>scenarios</Filter>
+    </ClInclude>
+    <ClInclude Include="scenarios\spark_test.h">
+      <Filter>scenarios</Filter>
+    </ClInclude>
+    <ClInclude Include="scenarios\zones_test.h">
+      <Filter>scenarios</Filter>
+    </ClInclude>
+    <ClInclude Include="scenarios\palette_test.h">
+      <Filter>scenarios</Filter>
+    </ClInclude>
+    <ClInclude Include="scenarios\layerdisplay_test.h">
+      <Filter>scenarios</Filter>
+    </ClInclude>
+    <ClInclude Include="scenarios\bondvis_test.h">
+      <Filter>scenarios</Filter>
+    </ClInclude>
+    <ClInclude Include="scenarios\engine_test.h">
+      <Filter>scenarios</Filter>
+    </ClInclude>
+    <ClInclude Include="scenarios\gears_test.h">
+      <Filter>scenarios</Filter>
+    </ClInclude>
+    <ClInclude Include="scenarios\steam_test.h">
+      <Filter>scenarios</Filter>
+    </ClInclude>
+    <ClInclude Include="scenarios\gears_wheels.cuh">
+      <Filter>scenarios</Filter>
+    </ClInclude>
+    <ClInclude Include="scenarios\gears_measure.cuh">
+      <Filter>scenarios</Filter>
+    </ClInclude>
+    <ClInclude Include="common\engine_geometry.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="common\blueprint_export.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="common\engine_blueprint.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="scenarios\bondheat_test.h">
+      <Filter>scenarios</Filter>
+    </ClInclude>
+    <ClInclude Include="scenarios\bondformation_test.h">
+      <Filter>scenarios</Filter>
+    </ClInclude>
+    <ClInclude Include="scenarios\bondlatch_test.h">
+      <Filter>scenarios</Filter>
+    </ClInclude>
+    <ClInclude Include="scenarios\bondbody_test.h">
+      <Filter>scenarios</Filter>
+    </ClInclude>
+    <ClInclude Include="scenarios\bonddrift_test.h">
+      <Filter>scenarios</Filter>
+    </ClInclude>
+    <ClInclude Include="scenarios\energyledger_test.h">
+      <Filter>scenarios</Filter>
+    </ClInclude>
+    <ClInclude Include="scenarios\energymeter_test.h">
+      <Filter>scenarios</Filter>
+    </ClInclude>
+    <ClInclude Include="common\meter_file.h">
+      <Filter>common</Filter>
+    </ClInclude>
+    <ClInclude Include="scenarios\fissioncal_test.h">
+      <Filter>scenarios</Filter>
+    </ClInclude>
+    <ClInclude Include="scenarios\betascan_test.h">
+      <Filter>scenarios</Filter>
+    </ClInclude>
+    <ClInclude Include="scenarios\thermo_test.h">
+      <Filter>scenarios</Filter>
+    </ClInclude>
+    <ClInclude Include="scenarios\gravity_smoke_test.h">
+      <Filter>scenarios</Filter>
+    </ClInclude>
+    <ClInclude Include="scenarios\q16_test.h">
+      <Filter>scenarios</Filter>
+    </ClInclude>
+    <ClInclude Include="scenarios\shmem_test.h">
+      <Filter>scenarios</Filter>
+    </ClInclude>
+    <ClInclude Include="scenarios\memcheck_test.h">
+      <Filter>scenarios</Filter>
+    </ClInclude>
+    <ClInclude Include="scenarios\ljfuse_test.h">
+      <Filter>scenarios</Filter>
+    </ClInclude>
+    <ClInclude Include="scenarios\genhook_test.h">
+      <Filter>scenarios</Filter>
+    </ClInclude>
+    <ClInclude Include="scenarios\rebuildproto_test.h">
+      <Filter>scenarios</Filter>
+    </ClInclude>
+    <ClInclude Include="scenarios\substances_test.h">
+      <Filter>scenarios</Filter>
+    </ClInclude>
+    <ClInclude Include="scenarios\fields_test.h">
+      <Filter>scenarios</Filter>
+    </ClInclude>
+    <ClInclude Include="scenarios\gravity_test.h">
+      <Filter>scenarios</Filter>
+    </ClInclude>
+    <ClInclude Include="scenarios\coulomb_test.h">
+      <Filter>scenarios</Filter>
+    </ClInclude>
+    <ClInclude Include="scenarios\reactions_test.h">
+      <Filter>scenarios</Filter>
+    </ClInclude>
+    <ClInclude Include="scenarios\openworld_test.h">
+      <Filter>scenarios</Filter>
+    </ClInclude>
+    <ClInclude Include="scenarios\twolayer_test.h">
+      <Filter>scenarios</Filter>
+    </ClInclude>
+    <ClInclude Include="scenarios\mech_test.h">
+      <Filter>scenarios</Filter>
+    </ClInclude>
+    <ClInclude Include="bench\kernel_bench.h">
+      <Filter>bench</Filter>
+    </ClInclude>
+    <ClInclude Include="bench\throughput_bench.h">
+      <Filter>bench</Filter>
+    </ClInclude>
+  </ItemGroup>
+</Project>
+
+
+

@@ -1,0 +1,23 @@
+// Mech telemetry snapshot record (SimAPI_GetMechObjects, mech v2 §9): the
+// LIBRARY is the single truth about existence and pose, in WORLD coordinates;
+// the client owns everything about the screen (picking, names, UI state).
+// A body missing from a snapshot is DEAD — that is the reconcile signal.
+// anchorMask bits: 1 = X, 2 = Y, 4 = THETA. typeFront/typeBack: molecule type
+// or -1 (no payload on that layer). state: 1 = alive, 2 = draining,
+// 3 = dormant (its domains are paged out). driveDof: 0 = none, 1 = X, 2 = Y,
+// 3 = THETA. The pose is ONE update stale (the async registry mirror).
+STRUCT(MechObjectInfo,
+    FIELD(int   , id)
+    FIELD(uint  , anchorMask)
+    FIELD(int   , typeFront)
+    FIELD(int   , typeBack)
+    FIELD(double, worldX)
+    FIELD(double, worldY)
+    FIELD(float , orientation)       // radians
+    FIELD(float , angularVelocity)
+    FIELD(float , apertureD)         // 0 = no aperture
+    FIELD(uint  , state)
+    FIELD(uint  , driveDof)
+    FIELD(float , driveTarget)
+    FIELD(float , driveGain)
+)

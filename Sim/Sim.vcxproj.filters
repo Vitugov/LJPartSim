@@ -1,0 +1,1096 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="SharedDefs">
+      <UniqueIdentifier>{67059080-684b-4001-ab9d-c26614d3b054}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="core">
+      <UniqueIdentifier>{f2fe9642-256c-4f8f-9593-30585e979fd1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="core\common">
+      <UniqueIdentifier>{59fa2a7b-858e-4703-83a1-476b0cd4d979}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="core\configs">
+      <UniqueIdentifier>{1c6efe74-ce8c-4d42-a584-2beb6ad1bbef}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="core\log">
+      <UniqueIdentifier>{6295574a-8766-402c-a8b8-4a89c1f2b47d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="core\substances">
+      <UniqueIdentifier>{e1a6650f-0c1f-42a3-be76-fe356d8c7fd4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="data_set">
+      <UniqueIdentifier>{1d4db135-3f63-486f-be0c-d87b25b7fae5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="data_set\primitives">
+      <UniqueIdentifier>{f02706ad-2d3f-4749-80dc-a0dd0e762333}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="data_set\structures">
+      <UniqueIdentifier>{80ae7dba-da59-4693-b842-6caff58a5d36}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="domains">
+      <UniqueIdentifier>{97234477-e6e9-4106-82e2-3bc119ba94f8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="domains\content">
+      <UniqueIdentifier>{6f736cf5-0862-4106-92f6-596e242d0f3e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="domains\worldgen">
+      <UniqueIdentifier>{f5079102-dfca-4a9b-921c-742002dd803e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="kernel_launcher">
+      <UniqueIdentifier>{5f415af7-9802-46b2-b64f-fff1ee81d4d0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="orchestration">
+      <UniqueIdentifier>{a3205ef1-0e81-4a8f-9806-653ec6be2759}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="orchestration\api">
+      <UniqueIdentifier>{af512482-164e-4256-8a0e-6f0b2a20783e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="orchestration\controllers">
+      <UniqueIdentifier>{ed168388-9bb4-4f3d-84a2-fc884ad08f45}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="orchestration\init">
+      <UniqueIdentifier>{3264240b-211e-48c8-80ee-daf6c0c1c94c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="physics">
+      <UniqueIdentifier>{9baa9bf5-b0c3-40c9-baf9-c0e7d7f29423}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="physics\zones">
+      <UniqueIdentifier>{6e5c1fa4-bbb0-4458-bc9a-5dc1bd696de3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="physics\helpers">
+      <UniqueIdentifier>{e79221a7-2965-4353-9ed5-b56791ee2802}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="physics\tools">
+      <UniqueIdentifier>{b3a7c2e4-8f61-4d29-a5c8-1e94d0f7b632}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="physics\fields">
+      <UniqueIdentifier>{7c2d91a5-3e48-4b17-9d6a-84f21c05e9b3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="physics\fields\grid">
+      <UniqueIdentifier>{a94f3c62-1b57-48e9-b3d1-52c8e7a40f16}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="physics\fields\gravity">
+      <UniqueIdentifier>{c8163f94-5a2d-4e70-8b45-d19e3607ac25}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="physics\fields\coulomb">
+      <UniqueIdentifier>{e57a20d8-964c-41f3-a7b2-30c6f18d5e94}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="physics\reactions">
+      <UniqueIdentifier>{b61f8d27-4a95-43c8-9e12-7d50f3a6c481}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="physics\collisions">
+      <UniqueIdentifier>{a4c82f19-6d35-4e07-b9a1-52e8d0c47f63}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="physics\energy">
+      <UniqueIdentifier>{7e2b9a44-1c6f-4d83-a5e0-98d41b3c7f25}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="physics\mech">
+      <UniqueIdentifier>{3d7a1c58-92e4-4b60-8a3f-c15d27e9b046}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="physics\bond">
+      <UniqueIdentifier>{f2a91c37-64d8-4b25-a1e9-8c50d73b6f14}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="physics\bond\prep">
+      <UniqueIdentifier>{5c83e0a9-27f4-46d1-b8a2-9e61f405c7d3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="physics\bond\resolve">
+      <UniqueIdentifier>{a7d40b2e-51c9-4e83-b6f7-2d98a1e4c065}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="physics\bond\lists">
+      <UniqueIdentifier>{6b19e8d4-3fa7-4c52-9d80-e47a25c1b396}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="physics\bond\forces">
+      <UniqueIdentifier>{9c53f1a2-7e6d-4b08-a3c1-58d2f4e9b710}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="physics\measurement">
+      <UniqueIdentifier>{a6f40d2b-58c1-4e93-b7d2-091e63a8c574}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="physics\tracking">
+      <UniqueIdentifier>{7e2c9a14-5b83-4f07-9d61-a8c40e35f2b9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="physics\lj">
+      <UniqueIdentifier>{197b01cf-1ad8-425e-9f80-9d560cad1c0c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="physics\lj\forces">
+      <UniqueIdentifier>{4918e9f6-503e-4568-82e0-10c3e90f588d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="physics\lj\prep">
+      <UniqueIdentifier>{dea62515-a138-45e4-b49e-1bd63391474f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="physics\lj\pairlist">
+      <UniqueIdentifier>{812b9114-03d5-4032-b524-43fa9424e364}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="physics\molecules">
+      <UniqueIdentifier>{577307eb-8867-45bb-83a0-5e17cd5ca751}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="physics\molecules\integration">
+      <UniqueIdentifier>{63809043-931a-48a5-ab47-93efafd30a55}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="physics\molecules\prep">
+      <UniqueIdentifier>{58f15adb-43cb-4d1a-a729-91edec68a4bd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="visual">
+      <UniqueIdentifier>{42c1af5d-5bef-49c2-bc5d-49a3773e2061}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="visual\snapshot">
+      <UniqueIdentifier>{6a6eaafa-959e-4018-8eeb-d096244e2c5a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="visual\unity">
+      <UniqueIdentifier>{e728215b-e4e3-4607-9d0a-7f3fb32e68b1}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="physics\molecules\prep\0_prepare_transfer_operation.cuh">
+      <Filter>physics\molecules\prep</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\molecules\integration\molecules_integration_operation.cuh">
+      <Filter>physics\molecules\integration</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\molecules\integration\molecules_integration_pipeline.cuh">
+      <Filter>physics\molecules\integration</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\molecules\prep\3_molecules_build_iw_pipeline.cuh">
+      <Filter>physics\molecules\prep</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\helpers\acceleration_helpers.cuh">
+      <Filter>physics\helpers</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\helpers\segment_sort.cuh">
+      <Filter>physics\helpers</Filter>
+    </ClInclude>
+    <ClInclude Include="core\log\loop_bound_check.cuh">
+      <Filter>core\log</Filter>
+    </ClInclude>
+    <ClInclude Include="core\common\warp_inclusive_scan.cuh">
+      <Filter>core\common</Filter>
+    </ClInclude>
+    <ClInclude Include="kernel_launcher\shared_memory_layout.cuh">
+      <Filter>kernel_launcher</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\lj\prep\lj_site_geometry.cuh">
+      <Filter>physics\lj\prep</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\helpers\frozen_skin.cuh">
+      <Filter>physics\helpers</Filter>
+    </ClInclude>
+    <ClInclude Include="core\common\base_prefix_sum.cuh">
+      <Filter>core\common</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\helpers\chunk_coord_validator.cuh">
+      <Filter>physics\helpers</Filter>
+    </ClInclude>
+    <ClInclude Include="core\common\align_up.h">
+      <Filter>core\common</Filter>
+    </ClInclude>
+    <ClInclude Include="data_set\primitives\angleU16.h">
+      <Filter>data_set\primitives</Filter>
+    </ClInclude>
+    <ClInclude Include="core\common\constexpr_math.h">
+      <Filter>core\common</Filter>
+    </ClInclude>
+    <ClInclude Include="data_set\structures\data_set_aliases.h">
+      <Filter>data_set\structures</Filter>
+    </ClInclude>
+    <ClInclude Include="data_set\structures\base_types_declaration.h">
+      <Filter>data_set\structures</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\molecules\prep\0_build_molecules_chunk_histogram_operation.cuh">
+      <Filter>physics\molecules\prep</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\lj\prep\1_build_lj_histograms_operation.cuh">
+      <Filter>physics\lj\prep</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\lj\prep\2_build_lj_offsets_operation.cuh">
+      <Filter>physics\lj\prep</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\molecules\prep\build_mol_window_refs_operation.cuh">
+      <Filter>physics\molecules\prep</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\molecules\prep\4_molecules_window_refs_pipeline.cuh">
+      <Filter>physics\molecules\prep</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\lj\prep\3_build_lj_scatter_operation.cuh">
+      <Filter>physics\lj\prep</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\lj\prep\4_update_lj_positions_operation.cuh">
+      <Filter>physics\lj\prep</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\lj\prep\4_build_lj_type_lambda_operation.cuh">
+      <Filter>physics\lj\prep</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\lj\prep\4_build_domain_spatial_indices_operation.cuh">
+      <Filter>physics\lj\prep</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\lj\pairlist\build_base_pairlist_operation.cuh">
+      <Filter>physics\lj\pairlist</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\lj\prep\lj_preparation_pipeline.cuh">
+      <Filter>physics\lj\prep</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\lj\prep\lj_preparation_phase.cuh">
+      <Filter>physics\lj\prep</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\lj\forces\lj_forces_pipeline.cuh">
+      <Filter>physics\lj\forces</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\lj\forces\lj_forces_phase.cuh">
+      <Filter>physics\lj\forces</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\lj\pairlist\base_pairlist_build_pipeline.cuh">
+      <Filter>physics\lj\pairlist</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\lj\pairlist\base_pairlist_build_phase.cuh">
+      <Filter>physics\lj\pairlist</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\lj\pairlist\pairlist_walk.cuh">
+      <Filter>physics\lj\pairlist</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\lj\pairlist\pairlist_writer.cuh">
+      <Filter>physics\lj\pairlist</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\molecules\prep\build_molecules_iw_operation.cuh">
+      <Filter>physics\molecules\prep</Filter>
+    </ClInclude>
+    <ClInclude Include="core\common\float2_operations.h">
+      <Filter>core\common</Filter>
+    </ClInclude>
+    <ClInclude Include="core\log\gpu_log_settings.h">
+      <Filter>core\log</Filter>
+    </ClInclude>
+    <ClInclude Include="core\configs\gpu_log_config_flags.h">
+      <Filter>core\configs</Filter>
+    </ClInclude>
+    <ClInclude Include="core\log\gpu_log_desc.cuh">
+      <Filter>core\log</Filter>
+    </ClInclude>
+    <ClInclude Include="core\log\gpu_log_entry.h">
+      <Filter>core\log</Filter>
+    </ClInclude>
+    <ClInclude Include="core\log\gpu_log_session.h">
+      <Filter>core\log</Filter>
+    </ClInclude>
+    <ClInclude Include="kernel_launcher\grid_3d.cuh">
+      <Filter>kernel_launcher</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\lj\forces\lj_force_math.cuh">
+      <Filter>physics\lj\forces</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\lj\forces\lj_interaction_operation.cuh">
+      <Filter>physics\lj\forces</Filter>
+    </ClInclude>
+    <ClInclude Include="orchestration\init\lookup_builders_error_checkers.h">
+      <Filter>orchestration\init</Filter>
+    </ClInclude>
+    <ClInclude Include="data_set\structures\lookup_tables.h">
+      <Filter>data_set\structures</Filter>
+    </ClInclude>
+    <ClInclude Include="data_set\structures\catalog_tables.h">
+      <Filter>data_set\structures</Filter>
+    </ClInclude>
+    <ClInclude Include="data_set\structures\liq_bounds.h">
+      <Filter>data_set\structures</Filter>
+    </ClInclude>
+    <ClInclude Include="data_set\structures\lj_bond_scalars.h">
+      <Filter>data_set\structures</Filter>
+    </ClInclude>
+    <ClInclude Include="data_set\structures\type_palette.h">
+      <Filter>data_set\structures</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\molecules\prep\build_type_palette_operation.cuh">
+      <Filter>physics\molecules\prep</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\helpers\palette_shared.cuh">
+      <Filter>physics\helpers</Filter>
+    </ClInclude>
+    <ClInclude Include="orchestration\init\array_lookup_job.h">
+      <Filter>orchestration\init</Filter>
+    </ClInclude>
+    <ClInclude Include="orchestration\init\catalog_builders.h">
+      <Filter>orchestration\init</Filter>
+    </ClInclude>
+    <ClInclude Include="core\common\device_block.h">
+      <Filter>core\common</Filter>
+    </ClInclude>
+    <ClInclude Include="core\common\device_block_assembler.h">
+      <Filter>core\common</Filter>
+    </ClInclude>
+    <ClInclude Include="core\common\device_span.h">
+      <Filter>core\common</Filter>
+    </ClInclude>
+    <ClInclude Include="kernel_launcher\generic_kernel.cuh">
+      <Filter>kernel_launcher</Filter>
+    </ClInclude>
+    <ClInclude Include="orchestration\init\i_lookup_job.h">
+      <Filter>orchestration\init</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\kernel_data_set.h">
+      <Filter>physics</Filter>
+    </ClInclude>
+    <ClInclude Include="kernel_launcher\kernel_grid_maps.cuh">
+      <Filter>kernel_launcher</Filter>
+    </ClInclude>
+    <ClInclude Include="kernel_launcher\kernel_launcher.cuh">
+      <Filter>kernel_launcher</Filter>
+    </ClInclude>
+    <ClInclude Include="kernel_launcher\kernel_launcher_concepts.h">
+      <Filter>kernel_launcher</Filter>
+    </ClInclude>
+    <ClInclude Include="kernel_launcher\kernel_launcher_shortcut.cuh">
+      <Filter>kernel_launcher</Filter>
+    </ClInclude>
+    <ClInclude Include="kernel_launcher\kernel_traversals.h">
+      <Filter>kernel_launcher</Filter>
+    </ClInclude>
+    <ClInclude Include="data_set\structures\basic_pairlist.h">
+      <Filter>data_set\structures</Filter>
+    </ClInclude>
+    <ClInclude Include="data_set\structures\charge_lambda.h">
+      <Filter>data_set\structures</Filter>
+    </ClInclude>
+    <ClInclude Include="data_set\structures\lj_workspace.h">
+      <Filter>data_set\structures</Filter>
+    </ClInclude>
+    <ClInclude Include="data_set\structures\gravity_workspace.h">
+      <Filter>data_set\structures</Filter>
+    </ClInclude>
+    <ClInclude Include="data_set\structures\bond_catalog.h">
+      <Filter>data_set\structures</Filter>
+    </ClInclude>
+    <ClInclude Include="data_set\structures\bond_record.h">
+      <Filter>data_set\structures</Filter>
+    </ClInclude>
+    <ClInclude Include="data_set\structures\bond_workspace.h">
+      <Filter>data_set\structures</Filter>
+    </ClInclude>
+    <ClInclude Include="data_set\structures\content_layout.h">
+      <Filter>data_set\structures</Filter>
+    </ClInclude>
+    <ClInclude Include="data_set\structures\coulomb_workspace.h">
+      <Filter>data_set\structures</Filter>
+    </ClInclude>
+    <ClInclude Include="data_set\structures\domain_workspace_accessor.cuh">
+      <Filter>data_set\structures</Filter>
+    </ClInclude>
+    <ClInclude Include="data_set\structures\workspace_layout.h">
+      <Filter>data_set\structures</Filter>
+    </ClInclude>
+    <ClInclude Include="data_set\structures\lj_type_lambda.h">
+      <Filter>data_set\structures</Filter>
+    </ClInclude>
+    <ClInclude Include="data_set\structures\lj_potential.h">
+      <Filter>data_set\structures</Filter>
+    </ClInclude>
+    <ClInclude Include="data_set\structures\spatial_data.h">
+      <Filter>data_set\structures</Filter>
+    </ClInclude>
+    <ClInclude Include="data_set\structures\partition_layout.h">
+      <Filter>data_set\structures</Filter>
+    </ClInclude>
+    <ClInclude Include="core\configs\spatial_config.h">
+      <Filter>core\configs</Filter>
+    </ClInclude>
+    <ClInclude Include="data_set\structures\spatial_grid.h">
+      <Filter>data_set\structures</Filter>
+    </ClInclude>
+    <ClInclude Include="data_set\structures\bounds_ops.h">
+      <Filter>data_set\structures</Filter>
+    </ClInclude>
+    <ClInclude Include="core\common\grid_ops.h">
+      <Filter>core\common</Filter>
+    </ClInclude>
+    <ClInclude Include="data_set\structures\window_ops.h">
+      <Filter>data_set\structures</Filter>
+    </ClInclude>
+    <ClInclude Include="data_set\structures\spatial_ops.h">
+      <Filter>data_set\structures</Filter>
+    </ClInclude>
+    <ClInclude Include="data_set\primitives\mol_ref.h">
+      <Filter>data_set\primitives</Filter>
+    </ClInclude>
+    <ClInclude Include="data_set\primitives\mol_type.h">
+      <Filter>data_set\primitives</Filter>
+    </ClInclude>
+    <ClInclude Include="data_set\primitives\mol_lj_ref_temp.h">
+      <Filter>data_set\primitives</Filter>
+    </ClInclude>
+    <ClInclude Include="data_set\primitives\chunk.h">
+      <Filter>data_set\primitives</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\molecules\prep\2_molecules_chunk_sort_pipeline.cuh">
+      <Filter>physics\molecules\prep</Filter>
+    </ClInclude>
+    <ClInclude Include="orchestration\init\lookup_builder_concept.h">
+      <Filter>orchestration\init</Filter>
+    </ClInclude>
+    <ClInclude Include="orchestration\init\lookup_manager.h">
+      <Filter>orchestration\init</Filter>
+    </ClInclude>
+    <ClInclude Include="orchestration\init\lookup_job.h">
+      <Filter>orchestration\init</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\molecules\integration\molecules_integration_phase.cuh">
+      <Filter>physics\molecules\integration</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\bond\bond_consolidation_phase.cuh">
+      <Filter>physics\bond</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\bond\prep\0_bond_transfer_export_operation.cuh">
+      <Filter>physics\bond\prep</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\bond\prep\1_bond_row_scatter_operation.cuh">
+      <Filter>physics\bond\prep</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\bond\resolve\0_bond_dictionary_build_operation.cuh">
+      <Filter>physics\bond\resolve</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\bond\resolve\1_bond_formation_notes_operation.cuh">
+      <Filter>physics\bond\resolve</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\bond\resolve\2_bond_mutual_prune_operation.cuh">
+      <Filter>physics\bond\resolve</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\bond\resolve\3_bond_resolve_fused_operation.cuh">
+      <Filter>physics\bond\resolve</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\bond\bond_canonical_frame.cuh">
+      <Filter>physics\bond</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\bond\bond_book_math.cuh">
+      <Filter>physics\bond</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\bond\bond_birth_guard.cuh">
+      <Filter>physics\bond</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\bond\bond_birth_tag.cuh">
+      <Filter>physics\bond</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\bond\bond_obituary.cuh">
+      <Filter>physics\bond</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\bond\bond_zone_state.h">
+      <Filter>physics\bond</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\bond\bond_degree.cuh">
+      <Filter>physics\bond</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\bond\bond_liq_anchor.cuh">
+      <Filter>physics\bond</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\bond\bond_dict_lookup.cuh">
+      <Filter>physics\bond</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\bond\bond_death_drop.cuh">
+      <Filter>physics\bond</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\bond\forces\bond_interaction_operation.cuh">
+      <Filter>physics\bond\forces</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\bond\lists\0_build_wall_list_operation.cuh">
+      <Filter>physics\bond\lists</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\bond\lists\1_liq_bake_operation.cuh">
+      <Filter>physics\bond\lists</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\bond\lists\2_build_wca_list_operation.cuh">
+      <Filter>physics\bond\lists</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\bond\bond_liq_bake_phase.cuh">
+      <Filter>physics\bond</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\bond\bond_wall_list_phase.cuh">
+      <Filter>physics\bond</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\bond\bond_preparation_phase.cuh">
+      <Filter>physics\bond</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\molecules\prep\molecules_preparation_phase.cuh">
+      <Filter>physics\molecules\prep</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\molecules\prep\1_molecules_transfer_pipeline.cuh">
+      <Filter>physics\molecules\prep</Filter>
+    </ClInclude>
+    <ClInclude Include="data_set\structures\molecules_workspace.h">
+      <Filter>data_set\structures</Filter>
+    </ClInclude>
+    <ClInclude Include="data_set\structures\domain_workspace.h">
+      <Filter>data_set\structures</Filter>
+    </ClInclude>
+    <ClInclude Include="data_set\structures\physics_constants_lookup.h">
+      <Filter>data_set\structures</Filter>
+    </ClInclude>
+    <ClInclude Include="data_set\structures\tools_lookup.h">
+      <Filter>data_set\structures</Filter>
+    </ClInclude>
+    <ClInclude Include="orchestration\init\physics_constants_builder.h">
+      <Filter>orchestration\init</Filter>
+    </ClInclude>
+    <ClInclude Include="orchestration\init\tools_lookup_builder.h">
+      <Filter>orchestration\init</Filter>
+    </ClInclude>
+    <ClInclude Include="data_set\structures\neighbor_chunk_bounds.h">
+      <Filter>data_set\structures</Filter>
+    </ClInclude>
+    <ClInclude Include="data_set\primitives\pack_4.h">
+      <Filter>data_set\primitives</Filter>
+    </ClInclude>
+    <ClInclude Include="data_set\primitives\pack_4_concept.h">
+      <Filter>data_set\primitives</Filter>
+    </ClInclude>
+    <ClInclude Include="core\configs\simulation_core_config.h">
+      <Filter>core\configs</Filter>
+    </ClInclude>
+    <ClInclude Include="domains\domain_set_controller.h">
+      <Filter>domains</Filter>
+    </ClInclude>
+    <ClInclude Include="orchestration\controllers\main_controller.h">
+      <Filter>orchestration\controllers</Filter>
+    </ClInclude>
+    <ClInclude Include="orchestration\controllers\tools_controller.h">
+      <Filter>orchestration\controllers</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\tools\tools_state.h">
+      <Filter>physics\tools</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\tools\tool_anchor.cuh">
+      <Filter>physics\tools</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\update_activity.h">
+      <Filter>physics</Filter>
+    </ClInclude>
+    <ClInclude Include="core\configs\fields_config.h">
+      <Filter>core\configs</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\fields\fields_state.h">
+      <Filter>physics\fields</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\debug_flags.h">
+      <Filter>physics</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\molecules\lambda_state.h">
+      <Filter>physics\molecules</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\molecules\lambda_tick.cuh">
+      <Filter>physics\molecules</Filter>
+    </ClInclude>
+    <ClInclude Include="core\configs\reactions_config.h">
+      <Filter>core\configs</Filter>
+    </ClInclude>
+    <ClInclude Include="core\substances\reaction_types.h">
+      <Filter>core\substances</Filter>
+    </ClInclude>
+    <ClInclude Include="core\substances\reaction_validator.h">
+      <Filter>core\substances</Filter>
+    </ClInclude>
+    <ClInclude Include="core\substances\reaction_catalog.h">
+      <Filter>core\substances</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\reactions\reactions_state.h">
+      <Filter>physics\reactions</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\reactions\reaction_hashes.cuh">
+      <Filter>physics\reactions</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\collisions\collision_format.cuh">
+      <Filter>physics\collisions</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\collisions\collision_pairing.cuh">
+      <Filter>physics\collisions</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\collisions\collision_decide.cuh">
+      <Filter>physics\collisions</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\collisions\collision_pass.cuh">
+      <Filter>physics\collisions</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\collisions\collision_tail_execute.cuh">
+      <Filter>physics\collisions</Filter>
+    </ClInclude>
+    <ClInclude Include="orchestration\controllers\reactions_controller.h">
+      <Filter>orchestration\controllers</Filter>
+    </ClInclude>
+    <ClInclude Include="core\configs\mech_config.h">
+      <Filter>core\configs</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\mech\mech_state.h">
+      <Filter>physics\mech</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\mech\registry_refresh_operation.cuh">
+      <Filter>physics\mech</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\molecules\integration\zero_accumulators_operation.cuh">
+      <Filter>physics\molecules\integration</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\tracking\tracked_table.h">
+      <Filter>physics\tracking</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\tracking\tracked_table.cuh">
+      <Filter>physics\tracking</Filter>
+    </ClInclude>
+    <ClInclude Include="orchestration\controllers\tracked_debug_query.h">
+      <Filter>orchestration\controllers</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\mech\body_resolve_operation.cuh">
+      <Filter>physics\mech</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\mech\spark_operation.cuh">
+      <Filter>physics\mech</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\mech\apply_removals_operation.cuh">
+      <Filter>physics\mech</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\mech\tunnel_weigh_operation.cuh">
+      <Filter>physics\mech</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\mech\tunnel_commit_operation.cuh">
+      <Filter>physics\mech</Filter>
+    </ClInclude>
+    <ClInclude Include="orchestration\controllers\mech_controller.h">
+      <Filter>orchestration\controllers</Filter>
+    </ClInclude>
+    <ClInclude Include="orchestration\controllers\energymeter_controller.h">
+      <Filter>orchestration\controllers</Filter>
+    </ClInclude>
+    <ClInclude Include="data_set\structures\measurement_workspace.h">
+      <Filter>data_set\structures</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\measurement\energymeter_state.h">
+      <Filter>physics\measurement</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\measurement\energymeter_phase.cuh">
+      <Filter>physics\measurement</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\measurement\energymeter_bond_pass.cuh">
+      <Filter>physics\measurement</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\measurement\energymeter_fields.cuh">
+      <Filter>physics\measurement</Filter>
+    </ClInclude>
+    <ClInclude Include="orchestration\controllers\mech_persistence.h">
+      <Filter>orchestration\controllers</Filter>
+    </ClInclude>
+    <ClInclude Include="core\configs\zones_config.h">
+      <Filter>core\configs</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\zones\zones_state.h">
+      <Filter>physics\zones</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\zones\zones_candidates.cuh">
+      <Filter>physics\zones</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\zones\zones_census_operation.cuh">
+      <Filter>physics\zones</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\zones\zones_sink_operation.cuh">
+      <Filter>physics\zones</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\zones\zones_commit_operation.cuh">
+      <Filter>physics\zones</Filter>
+    </ClInclude>
+    <ClInclude Include="orchestration\controllers\zones_controller.h">
+      <Filter>orchestration\controllers</Filter>
+    </ClInclude>
+    <ClInclude Include="orchestration\controllers\zones_persistence.h">
+      <Filter>orchestration\controllers</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\fields\field_kernel_table.h">
+      <Filter>physics\fields</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\fields\fields_preparation_phase.cuh">
+      <Filter>physics\fields</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\fields\fields_apply_phase.cuh">
+      <Filter>physics\fields</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\fields\grid\field_splat.cuh">
+      <Filter>physics\fields\grid</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\fields\grid\field_convolve.cuh">
+      <Filter>physics\fields\grid</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\fields\gravity\gravity_domain_com.cuh">
+      <Filter>physics\fields\gravity</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\fields\gravity\gravity_sample.cuh">
+      <Filter>physics\fields\gravity</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\fields\coulomb\coulomb_charge_sites.cuh">
+      <Filter>physics\fields\coulomb</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\fields\coulomb\coulomb_pair.cuh">
+      <Filter>physics\fields\coulomb</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\fields\coulomb\coulomb_grid.cuh">
+      <Filter>physics\fields\coulomb</Filter>
+    </ClInclude>
+    <ClInclude Include="orchestration\controllers\fields_controller.h">
+      <Filter>orchestration\controllers</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\tools\temperature_field.cuh">
+      <Filter>physics\tools</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\tools\thermostat_apply.cuh">
+      <Filter>physics\tools</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\tools\thermostat_phase.cuh">
+      <Filter>physics\tools</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\tools\force_hand_operation.cuh">
+      <Filter>physics\tools</Filter>
+    </ClInclude>
+    <ClInclude Include="orchestration\controllers\command_inbox.h">
+      <Filter>orchestration\controllers</Filter>
+    </ClInclude>
+    <ClInclude Include="orchestration\controllers\tempo_controller.h">
+      <Filter>orchestration\controllers</Filter>
+    </ClInclude>
+    <ClInclude Include="core\common\camera_info.h">
+      <Filter>core\common</Filter>
+    </ClInclude>
+    <ClInclude Include="core\common\scope_exit.h">
+      <Filter>core\common</Filter>
+    </ClInclude>
+    <ClInclude Include="data_set\structures\chunk_index_counting_policies.h">
+      <Filter>data_set\structures</Filter>
+    </ClInclude>
+    <ClInclude Include="core\common\nvtx_profiling.h">
+      <Filter>core\common</Filter>
+    </ClInclude>
+    <ClInclude Include="data_set\structures\current_domains_data.h">
+      <Filter>data_set\structures</Filter>
+    </ClInclude>
+    <ClInclude Include="domains\active_domains_bridge.h">
+      <Filter>domains</Filter>
+    </ClInclude>
+    <ClInclude Include="data_set\structures\domains_particle_offset.h">
+      <Filter>data_set\structures</Filter>
+    </ClInclude>
+    <ClInclude Include="core\configs\domains_config.h">
+      <Filter>core\configs</Filter>
+    </ClInclude>
+    <ClInclude Include="core\configs\energy_config.h">
+      <Filter>core\configs</Filter>
+    </ClInclude>
+    <ClInclude Include="core\configs\save_config.h">
+      <Filter>core\configs</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\helpers\energy_helpers.cuh">
+      <Filter>physics\helpers</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\energy\exchange_state.h">
+      <Filter>physics\energy</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\energy\exchange_phase.cuh">
+      <Filter>physics\energy</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\helpers\domains_tiling.h">
+      <Filter>physics\helpers</Filter>
+    </ClInclude>
+    <ClInclude Include="domains\domain_topology.h">
+      <Filter>domains</Filter>
+    </ClInclude>
+    <ClInclude Include="data_set\structures\domain.h">
+      <Filter>data_set\structures</Filter>
+    </ClInclude>
+    <ClInclude Include="data_set\structures\domain_accessor.cuh">
+      <Filter>data_set\structures</Filter>
+    </ClInclude>
+    <ClInclude Include="domains\worldgen\empty_world_strategy.h">
+      <Filter>domains\worldgen</Filter>
+    </ClInclude>
+    <ClInclude Include="data_set\primitives\fixed_point.h">
+      <Filter>data_set\primitives</Filter>
+    </ClInclude>
+    <ClInclude Include="core\common\floor.h">
+      <Filter>core\common</Filter>
+    </ClInclude>
+    <ClInclude Include="data_set\primitives\exp_index_counter.h">
+      <Filter>data_set\primitives</Filter>
+    </ClInclude>
+    <ClInclude Include="core\configs\bond_wca_config.h">
+      <Filter>core\configs</Filter>
+    </ClInclude>
+    <ClInclude Include="core\configs\lj_config.h">
+      <Filter>core\configs</Filter>
+    </ClInclude>
+    <ClInclude Include="core\configs\molecules_config.h">
+      <Filter>core\configs</Filter>
+    </ClInclude>
+    <ClInclude Include="data_set\primitives\range.h">
+      <Filter>data_set\primitives</Filter>
+    </ClInclude>
+    <ClInclude Include="data_set\primitives\scalar.h">
+      <Filter>data_set\primitives</Filter>
+    </ClInclude>
+    <ClInclude Include="shared_structures.h" />
+    <ClInclude Include="core\configs\project_config.h">
+      <Filter>core\configs</Filter>
+    </ClInclude>
+    <ClInclude Include="core\common\global_position.h">
+      <Filter>core\common</Filter>
+    </ClInclude>
+    <ClInclude Include="data_set\primitives\half.h">
+      <Filter>data_set\primitives</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\molecules\prep\2_transfer_molecules_operation.cuh">
+      <Filter>physics\molecules\prep</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\molecules\prep\1_scatter_molecules_by_chunks_operation.cuh">
+      <Filter>physics\molecules\prep</Filter>
+    </ClInclude>
+    <ClInclude Include="data_set\primitives\pairlist_partners_6.h">
+      <Filter>data_set\primitives</Filter>
+    </ClInclude>
+    <ClInclude Include="core\common\block_prefix_scan.cuh">
+      <Filter>core\common</Filter>
+    </ClInclude>
+    <ClInclude Include="core\common\mini_prefixsum_kernel.cuh">
+      <Filter>core\common</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\physics_aliases.h">
+      <Filter>physics</Filter>
+    </ClInclude>
+    <ClInclude Include="core\configs\physics_config.h">
+      <Filter>core\configs</Filter>
+    </ClInclude>
+    <ClInclude Include="orchestration\api\Sim.h">
+      <Filter>orchestration\api</Filter>
+    </ClInclude>
+    <ClInclude Include="orchestration\controllers\simulation_controller.h">
+      <Filter>orchestration\controllers</Filter>
+    </ClInclude>
+    <ClInclude Include="orchestration\init\simulation_initializer.h">
+      <Filter>orchestration\init</Filter>
+    </ClInclude>
+    <ClInclude Include="orchestration\init\vram_budget.h">
+      <Filter>orchestration\init</Filter>
+    </ClInclude>
+    <ClInclude Include="orchestration\api\sim_api.h">
+      <Filter>orchestration\api</Filter>
+    </ClInclude>
+    <ClInclude Include="orchestration\api\api_error_state.h">
+      <Filter>orchestration\api</Filter>
+    </ClInclude>
+    <ClInclude Include="core\substances\substance_types.h">
+      <Filter>core\substances</Filter>
+    </ClInclude>
+    <ClInclude Include="core\substances\substance_shared_types.h">
+      <Filter>core\substances</Filter>
+    </ClInclude>
+    <ClInclude Include="core\substances\substances_data.h">
+      <Filter>core\substances</Filter>
+    </ClInclude>
+    <ClInclude Include="data_set\primitives\molecule_packing.h">
+      <Filter>data_set\primitives</Filter>
+    </ClInclude>
+    <ClInclude Include="core\substances\substance_catalog.h">
+      <Filter>core\substances</Filter>
+    </ClInclude>
+    <ClInclude Include="core\substances\substance_derivation.h">
+      <Filter>core\substances</Filter>
+    </ClInclude>
+    <ClInclude Include="core\substances\substance_validator.h">
+      <Filter>core\substances</Filter>
+    </ClInclude>
+    <ClInclude Include="core\configs\validation_config.h">
+      <Filter>core\configs</Filter>
+    </ClInclude>
+    <ClInclude Include="orchestration\init\settings_catalog.h">
+      <Filter>orchestration\init</Filter>
+    </ClInclude>
+    <ClInclude Include="domains\worldgen\strategy_factory.h">
+      <Filter>domains\worldgen</Filter>
+    </ClInclude>
+    <ClInclude Include="domains\worldgen\bond_lattice_fill_strategy.h">
+      <Filter>domains\worldgen</Filter>
+    </ClInclude>
+    <ClInclude Include="domains\worldgen\uniform_fill_strategy.h">
+      <Filter>domains\worldgen</Filter>
+    </ClInclude>
+    <ClInclude Include="domains\worldgen\uniform_domain_particle_filler.h">
+      <Filter>domains\worldgen</Filter>
+    </ClInclude>
+    <ClInclude Include="domains\worldgen\flow_fill_strategy.h">
+      <Filter>domains\worldgen</Filter>
+    </ClInclude>
+    <ClInclude Include="domains\worldgen\flow_fill_domain_particle_filler.h">
+      <Filter>domains\worldgen</Filter>
+    </ClInclude>
+    <ClInclude Include="data_set\primitives\vec2.h">
+      <Filter>data_set\primitives</Filter>
+    </ClInclude>
+    <ClInclude Include="core\common\display_mode.h">
+      <Filter>core\common</Filter>
+    </ClInclude>
+    <ClInclude Include="visual\speed_encoding.cuh">
+      <Filter>visual</Filter>
+    </ClInclude>
+    <ClInclude Include="visual\snapshot\snapshot.h">
+      <Filter>visual\snapshot</Filter>
+    </ClInclude>
+    <ClInclude Include="visual\snapshot\snapshot_buffer.h">
+      <Filter>visual\snapshot</Filter>
+    </ClInclude>
+    <ClInclude Include="visual\snapshot\snapshot_gather_operation.cuh">
+      <Filter>visual\snapshot</Filter>
+    </ClInclude>
+    <ClInclude Include="visual\snapshot\bond_gather_operation.cuh">
+      <Filter>visual\snapshot</Filter>
+    </ClInclude>
+    <ClInclude Include="visual\snapshot\snapshot_publisher.h">
+      <Filter>visual\snapshot</Filter>
+    </ClInclude>
+    <ClInclude Include="data_set\primitives\raw_particle.h">
+      <Filter>data_set\primitives</Filter>
+    </ClInclude>
+    <ClInclude Include="visual\unity\unity_buffer_filler.h">
+      <Filter>visual\unity</Filter>
+    </ClInclude>
+    <ClInclude Include="visual\unity\unity_buffer_fill_operation.cuh">
+      <Filter>visual\unity</Filter>
+    </ClInclude>
+    <ClInclude Include="domains\content\content_import.h">
+      <Filter>domains\content</Filter>
+    </ClInclude>
+    <ClInclude Include="domains\content\domain_content_editor.h">
+      <Filter>domains\content</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\world_simulation_manager.h">
+      <Filter>physics</Filter>
+    </ClInclude>
+    <ClInclude Include="data_set\structures\spawn_buffer.h">
+      <Filter>data_set\structures</Filter>
+    </ClInclude>
+    <ClInclude Include="domains\content\spawn_molecules_kernel.cuh">
+      <Filter>domains\content</Filter>
+    </ClInclude>
+    <ClInclude Include="domains\content\content_removals.h">
+      <Filter>domains\content</Filter>
+    </ClInclude>
+    <ClInclude Include="domains\content\remove_rects_operation.cuh">
+      <Filter>domains\content</Filter>
+    </ClInclude>
+    <ClCompile Include="orchestration\api\sim_api.cpp">
+      <Filter>orchestration\api</Filter>
+    </ClCompile>
+    <ClCompile Include="core\substances\substance_catalog.cpp">
+      <Filter>core\substances</Filter>
+    </ClCompile>
+    <ClCompile Include="core\substances\substance_validator.cpp">
+      <Filter>core\substances</Filter>
+    </ClCompile>
+    <ClCompile Include="core\substances\reaction_catalog.cpp">
+      <Filter>core\substances</Filter>
+    </ClCompile>
+    <ClCompile Include="core\substances\reaction_validator.cpp">
+      <Filter>core\substances</Filter>
+    </ClCompile>
+    <ClCompile Include="orchestration\init\settings_catalog.cpp">
+      <Filter>orchestration\init</Filter>
+    </ClCompile>
+    <ClCompile Include="orchestration\controllers\mech_persistence.cpp">
+      <Filter>orchestration\controllers</Filter>
+    </ClCompile>
+    <ClCompile Include="orchestration\controllers\zones_persistence.cpp">
+      <Filter>orchestration\controllers</Filter>
+    </ClCompile>
+    <ClCompile Include="domains\worldgen\strategy_factory.cpp">
+      <Filter>domains\worldgen</Filter>
+    </ClCompile>
+    <None Include="SharedDefs\FillStrategyParameters.sdef">
+      <Filter>SharedDefs</Filter>
+    </None>
+    <None Include="SharedDefs\LibraryConstants.sdef">
+      <Filter>SharedDefs</Filter>
+    </None>
+    <None Include="SharedDefs\SimSettingsStructures.sdef">
+      <Filter>SharedDefs</Filter>
+    </None>
+    <None Include="SharedDefs\UnityRenderSettings.sdef">
+      <Filter>SharedDefs</Filter>
+    </None>
+    <None Include="SharedDefs\SpawnStructures.sdef">
+      <Filter>SharedDefs</Filter>
+    </None>
+    <None Include="SharedDefs\MechStructures.sdef">
+      <Filter>SharedDefs</Filter>
+    </None>
+    <None Include="SharedDefs\ZoneStructures.sdef">
+      <Filter>SharedDefs</Filter>
+    </None>
+    <None Include="substances.json" />
+    <CudaCompile Include="domains\domain_set_controller.cu">
+      <Filter>domains</Filter>
+    </CudaCompile>
+    <CudaCompile Include="orchestration\controllers\main_controller.cu">
+      <Filter>orchestration\controllers</Filter>
+    </CudaCompile>
+    <CudaCompile Include="orchestration\controllers\tools_controller.cu">
+      <Filter>orchestration\controllers</Filter>
+    </CudaCompile>
+    <CudaCompile Include="orchestration\controllers\fields_controller.cu">
+      <Filter>orchestration\controllers</Filter>
+    </CudaCompile>
+    <CudaCompile Include="orchestration\controllers\reactions_controller.cu">
+      <Filter>orchestration\controllers</Filter>
+    </CudaCompile>
+    <CudaCompile Include="orchestration\controllers\mech_controller.cu">
+      <Filter>orchestration\controllers</Filter>
+    </CudaCompile>
+    <CudaCompile Include="orchestration\controllers\zones_controller.cu">
+      <Filter>orchestration\controllers</Filter>
+    </CudaCompile>
+    <CudaCompile Include="orchestration\controllers\energymeter_controller.cu">
+      <Filter>orchestration\controllers</Filter>
+    </CudaCompile>
+    <CudaCompile Include="core\log\gpu_log_session.cu">
+      <Filter>core\log</Filter>
+    </CudaCompile>
+    <CudaCompile Include="orchestration\api\Sim.cu">
+      <Filter>orchestration\api</Filter>
+    </CudaCompile>
+    <CudaCompile Include="orchestration\controllers\simulation_controller.cu">
+      <Filter>orchestration\controllers</Filter>
+    </CudaCompile>
+    <CudaCompile Include="orchestration\init\simulation_initializer.cu">
+      <Filter>orchestration\init</Filter>
+    </CudaCompile>
+    <CudaCompile Include="orchestration\init\vram_budget.cu">
+      <Filter>orchestration\init</Filter>
+    </CudaCompile>
+    <CudaCompile Include="domains\worldgen\bond_lattice_fill_strategy.cu">
+      <Filter>domains\worldgen</Filter>
+    </CudaCompile>
+    <CudaCompile Include="domains\worldgen\uniform_fill_strategy.cu">
+      <Filter>domains\worldgen</Filter>
+    </CudaCompile>
+    <CudaCompile Include="domains\worldgen\uniform_domain_particle_filler.cu">
+      <Filter>domains\worldgen</Filter>
+    </CudaCompile>
+    <CudaCompile Include="domains\worldgen\flow_fill_strategy.cu">
+      <Filter>domains\worldgen</Filter>
+    </CudaCompile>
+    <CudaCompile Include="domains\worldgen\flow_fill_domain_particle_filler.cu">
+      <Filter>domains\worldgen</Filter>
+    </CudaCompile>
+    <CudaCompile Include="visual\snapshot\snapshot_buffer.cu">
+      <Filter>visual\snapshot</Filter>
+    </CudaCompile>
+    <CudaCompile Include="visual\snapshot\snapshot_publisher.cu">
+      <Filter>visual\snapshot</Filter>
+    </CudaCompile>
+    <CudaCompile Include="visual\unity\unity_buffer_filler.cu">
+      <Filter>visual\unity</Filter>
+    </CudaCompile>
+    <CudaCompile Include="domains\content\domain_content_editor.cu">
+      <Filter>domains\content</Filter>
+    </CudaCompile>
+    <CudaCompile Include="physics\molecules\prep\unfold_chunk_indices.cuh">
+      <Filter>physics\molecules\prep</Filter>
+    </CudaCompile>
+    <CudaCompile Include="physics\world_simulation_manager.cu">
+      <Filter>physics</Filter>
+    </CudaCompile>
+    <Text Include="gpu_log_readme.txt" />
+  </ItemGroup>
+</Project>

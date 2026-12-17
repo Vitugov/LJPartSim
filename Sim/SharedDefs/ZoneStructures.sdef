@@ -1,0 +1,50 @@
+// Feed / sink zones (docs/feed_sink_zones_plan.md) — port devices: rect zones
+// that give birth to matter (feed) or remove it (sink) while the simulation
+// runs.
+
+// One species of a zone. density is in molecules per world unit^2:
+//   feed — the TARGET the zone tops the species up to;
+//   sink — the FLOOR the zone removes the species down to (0 = all of it).
+STRUCT(ZoneEntry,
+    FIELD(int  , moleculeTypeId)
+    FIELD(float, density)
+)
+
+// Telemetry record of SimAPI_GetZones. kind: 1 = feed, 2 = sink.
+// activeArea: the part of the rect the zone actually works on (inside the
+// active set, outside the frozen skin) — targets are density * activeArea.
+// lastCount / lastDeficit (FEED zones; 0 for a sink): the census of the last
+// evaluation and what the feed could NOT place in it, summed over the entries (a deficit that does
+// not go away = the zone is asked for more than admission can reach, or the
+// chamber is as dense as the zone). bornTotal / removedTotal are molecule
+// counts (doubles: exact up to 2^53). The record is ONE update stale.
+STRUCT(ZoneInfo,
+    FIELD(int   , id)
+    FIELD(int   , kind)
+    FIELD(int   , layer)
+    FIELD(int   , enabled)
+    FIELD(int   , period)
+    FIELD(int   , entryCount)
+    FIELD(double, x1)
+    FIELD(double, y1)
+    FIELD(double, x2)
+    FIELD(double, y2)
+    FIELD(float , velocityX)
+    FIELD(float , velocityY)
+    FIELD(float , thermalSpeed)
+    FIELD(float , bufferTemperature)
+    FIELD(float , activeArea)
+    FIELD(uint  , droppedCapacity)
+    FIELD(double, bornTotal)
+    FIELD(double, removedTotal)
+    FIELD(int   , lastCount)
+    FIELD(int   , lastDeficit)
+)
+
+// Per-entry telemetry of SimAPI_GetZoneEntries.
+STRUCT(ZoneEntryInfo,
+    FIELD(int  , moleculeTypeId)
+    FIELD(float, density)
+    FIELD(int  , lastCount)
+    FIELD(int  , lastDeficit)
+)

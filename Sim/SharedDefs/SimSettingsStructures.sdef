@@ -1,0 +1,103 @@
+// Shared field-grid geometry (F11/F12): the dense cell grid over the
+// constant-active rect. cellsPerDomainAxis (K) is validated at init when any
+// field feature is enabled (even 8..32); ignored when both are off.
+STRUCT( FieldsSettings,
+    FIELD(int  , cellsPerDomainAxis)
+)
+
+// F11 intermolecular self-gravity. enabled == 0 -> the feature is statically
+// dead for the world (no section allocated, SimAPI_SetGravityG rejected).
+// enabled == 1 -> memory reserved, initialG applied (0 is legal: a world with
+// a slider starting at zero). initialG/epsSoft/lawP are validated only when enabled.
+STRUCT( IntermolecularGravitySettings,
+    FIELD(int  , enabled)
+    FIELD(float, initialG)
+    FIELD(float, epsSoft)
+    FIELD(int  , lawP)
+)
+
+// F12 Coulomb. Activity = enabled && the catalog carries charges (an enabled
+// but charge-free catalog is a legal dormant world). Memory is reserved by
+// enabled alone. rPair is validated only when enabled.
+STRUCT( CoulombSettings,
+    FIELD(int  , enabled)
+    FIELD(float, rPair)
+)
+
+// E1 internal-energy buffers (energy design §6, owner 2026-07-10). enabled is
+// the EXPLICIT master switch, independent of the knobs: 0 = the feature
+// launches nothing and no kernel reads e_int (bit-exact legacy R7 path);
+// 1 = reaction ΔE/ledger deposits into the buffers (E1) and the X1/X2
+// exchange pass (E2). exchangeBeta = the per-event relaxation rate β in
+// (0, 1], validated only when enabled. The heat capacity c is PER-MOLECULE
+// in the substances catalog since schema v3 (2026-07-20) — the former
+// global heatCapacity field was REMOVED (a breaking .sdef layout change,
+// owner decision У2(б); a stale settings.json key is a load ERROR).
+STRUCT( EnergySettings,
+    FIELD(int  , enabled)
+    FIELD(float, exchangeBeta)
+)
+
+// Bond links (docs/bond_links_design.md). enabled == 0 -> the feature is
+// statically dead for the world: NO bond memory is allocated (Domain blocks,
+// workspace structures) — bond data volumes are large, a bond-free world must
+// not pay for them. enabled == 1 -> memory reserved at init.
+// rupture (dynamics plan §B1): the forced 2σ cut inside the fused resolve.
+// formation (§C1, appended LAST — additive layout): the notes pass + the
+// confirm/append branch. Both init-time, require enabled; 0 = off.
+STRUCT( BondSettings,
+    FIELD(int  , enabled)
+    FIELD(int  , formation)
+)
+
+// gravity = the Y component (legacy scalar, negative = down); gravityX is the
+// F6 horizontal component. The three field-module substructures follow (the
+// old top-level FieldModuleSettings dissolved into them, D8); energy, then
+// bond, appended LAST (additive layout within the struct).
+STRUCT(SimPhysicsSettings,
+    FIELD(float, gravity)
+    FIELD(float, gravityX)
+    FIELD(FieldsSettings               , fields)
+    FIELD(IntermolecularGravitySettings, intermolecularGravity)
+    FIELD(CoulombSettings              , coulomb)
+    FIELD(EnergySettings               , energy)
+    FIELD(BondSettings                 , bond)
+)
+
+// Backend-agnostic visual policy. NOT part of SimSettings (G1): passed to
+// SimAPI_RegisterUnityRender as the second parameter — graphics is an optional
+// second init step; headless runs never create the snapshot machinery.
+// particleSize is client-side passthrough (the DLL does not consume it).
+STRUCT( SimVisualSettings,
+    FIELD(float              , particleSize)
+    FIELD(int                , viewedDomainsMaxCount)
+    FIELD(int                , renderMargin)          // +ring radius (domains) for the snapshot viewed rect
+)
+
+// openBoundary (appended LAST to keep the field layout additive): 0 = closed
+// world (default) — active-zone edges grow the frozen skin (molecules freeze
+// on entry, spawn/remove are rejected there); 1 = open world — no skin, a
+// molecule whose center leaves a boundary domain outward simply vanishes
+// (energy/matter are NOT conserved by design). With a non-empty worldgen the
+// paging seam artifact returns under a free camera (accepted mode contract,
+// see docs/domain_paging_boundary_design.md §1.2).
+STRUCT( SimGeneralSettings,
+    FIELD(int                , invisibleHaloDomainsMargin)
+    FIELD(int                , simulateTwoLayers)
+    FIELD(int                , activeDomainsMaxCount)
+    FIELD(int                , openBoundary)
+)
+
+// World generation as ONE UTF-8 JSON string; wire format equals the
+// settings.json "worldGeneration" subtree:
+//   {"strategy":"<C# params type name>","params":{...}}
+// The pointer only has to stay valid for the duration of SimAPI_Initialize.
+STRUCT( WorldGenerationSettings,
+    FIELD(const char*, json)
+)
+
+STRUCT( SimSettings,
+    FIELD(SimPhysicsSettings        , physicsSettings)
+    FIELD(WorldGenerationSettings   , generationSettings)
+    FIELD(SimGeneralSettings        , generalSettings)
+)

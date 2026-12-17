@@ -1,0 +1,439 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="physics\molecules\integration\molecules_integration_operation.cuh" />
+    <ClInclude Include="physics\molecules\integration\molecules_integration_pipeline.cuh" />
+    <ClInclude Include="physics\molecules\prep\0_prepare_transfer_operation.cuh" />
+    <ClInclude Include="physics\molecules\prep\3_molecules_build_iw_pipeline.cuh" />
+    <ClInclude Include="physics\helpers\acceleration_helpers.cuh" />
+    <ClInclude Include="physics\helpers\segment_sort.cuh" />
+    <ClInclude Include="core\log\loop_bound_check.cuh" />
+    <ClInclude Include="core\common\warp_inclusive_scan.cuh" />
+    <ClInclude Include="kernel_launcher\shared_memory_layout.cuh" />
+    <ClInclude Include="physics\lj\prep\lj_site_geometry.cuh" />
+    <ClInclude Include="physics\helpers\frozen_skin.cuh" />
+    <ClInclude Include="core\common\base_prefix_sum.cuh" />
+    <ClInclude Include="physics\helpers\chunk_coord_validator.cuh" />
+    <ClInclude Include="core\common\align_up.h" />
+    <ClInclude Include="data_set\primitives\angleU16.h" />
+    <ClInclude Include="core\common\constexpr_math.h" />
+    <ClInclude Include="data_set\structures\data_set_aliases.h" />
+    <ClInclude Include="data_set\structures\base_types_declaration.h" />
+    <ClInclude Include="physics\molecules\prep\0_build_molecules_chunk_histogram_operation.cuh" />
+    <ClInclude Include="physics\lj\prep\1_build_lj_histograms_operation.cuh" />
+    <ClInclude Include="physics\lj\prep\2_build_lj_offsets_operation.cuh" />
+    <ClInclude Include="physics\molecules\prep\build_mol_window_refs_operation.cuh" />
+    <ClInclude Include="physics\molecules\prep\4_molecules_window_refs_pipeline.cuh" />
+    <ClInclude Include="physics\lj\prep\3_build_lj_scatter_operation.cuh" />
+    <ClInclude Include="physics\lj\prep\4_update_lj_positions_operation.cuh" />
+    <ClInclude Include="physics\lj\prep\4_build_lj_type_lambda_operation.cuh" />
+    <ClInclude Include="physics\lj\prep\4_build_domain_spatial_indices_operation.cuh" />
+    <ClInclude Include="physics\lj\pairlist\build_base_pairlist_operation.cuh" />
+    <ClInclude Include="physics\lj\prep\lj_preparation_pipeline.cuh" />
+    <ClInclude Include="physics\lj\prep\lj_preparation_phase.cuh" />
+    <ClInclude Include="physics\lj\forces\lj_forces_pipeline.cuh" />
+    <ClInclude Include="physics\lj\forces\lj_forces_phase.cuh" />
+    <ClInclude Include="physics\lj\pairlist\base_pairlist_build_pipeline.cuh" />
+    <ClInclude Include="physics\lj\pairlist\base_pairlist_build_phase.cuh" />
+    <ClInclude Include="physics\lj\pairlist\pairlist_walk.cuh" />
+    <ClInclude Include="physics\lj\pairlist\pairlist_writer.cuh" />
+    <ClInclude Include="physics\molecules\prep\build_molecules_iw_operation.cuh" />
+    <ClInclude Include="core\common\float2_operations.h" />
+    <ClInclude Include="core\log\gpu_log_settings.h" />
+    <ClInclude Include="core\configs\gpu_log_config_flags.h" />
+    <ClInclude Include="core\log\gpu_log_desc.cuh" />
+    <ClInclude Include="core\log\gpu_log_entry.h" />
+    <ClInclude Include="core\log\gpu_log_session.h" />
+    <ClInclude Include="kernel_launcher\grid_3d.cuh" />
+    <ClInclude Include="physics\lj\forces\lj_force_math.cuh" />
+    <ClInclude Include="physics\lj\forces\lj_interaction_operation.cuh" />
+    <ClInclude Include="orchestration\init\lookup_builders_error_checkers.h" />
+    <ClInclude Include="data_set\structures\lookup_tables.h" />
+    <ClInclude Include="data_set\structures\catalog_tables.h" />
+    <ClInclude Include="data_set\structures\liq_bounds.h" />
+    <ClInclude Include="data_set\structures\lj_bond_scalars.h" />
+    <ClInclude Include="data_set\structures\type_palette.h" />
+    <ClInclude Include="physics\molecules\prep\build_type_palette_operation.cuh" />
+    <ClInclude Include="physics\helpers\palette_shared.cuh" />
+    <ClInclude Include="orchestration\init\array_lookup_job.h" />
+    <ClInclude Include="orchestration\init\catalog_builders.h" />
+    <ClInclude Include="core\common\device_block.h" />
+    <ClInclude Include="core\common\device_block_assembler.h" />
+    <ClInclude Include="core\common\device_span.h" />
+    <ClInclude Include="kernel_launcher\generic_kernel.cuh" />
+    <ClInclude Include="orchestration\init\i_lookup_job.h" />
+    <ClInclude Include="physics\kernel_data_set.h" />
+    <ClInclude Include="kernel_launcher\kernel_grid_maps.cuh" />
+    <ClInclude Include="kernel_launcher\kernel_launcher.cuh" />
+    <ClInclude Include="kernel_launcher\kernel_launcher_concepts.h" />
+    <ClInclude Include="kernel_launcher\kernel_launcher_shortcut.cuh" />
+    <ClInclude Include="kernel_launcher\kernel_traversals.h" />
+    <ClInclude Include="data_set\structures\basic_pairlist.h" />
+    <ClInclude Include="data_set\structures\charge_lambda.h" />
+    <ClInclude Include="data_set\structures\lj_workspace.h" />
+    <ClInclude Include="data_set\structures\gravity_workspace.h" />
+    <ClInclude Include="data_set\structures\bond_catalog.h" />
+    <ClInclude Include="data_set\structures\bond_record.h" />
+    <ClInclude Include="data_set\structures\bond_workspace.h" />
+    <ClInclude Include="data_set\structures\content_layout.h" />
+    <ClInclude Include="data_set\structures\coulomb_workspace.h" />
+    <ClInclude Include="data_set\structures\domain_workspace_accessor.cuh" />
+    <ClInclude Include="data_set\structures\workspace_layout.h" />
+    <ClInclude Include="data_set\structures\lj_type_lambda.h" />
+    <ClInclude Include="data_set\structures\lj_potential.h" />
+    <ClInclude Include="data_set\structures\spatial_data.h" />
+    <ClInclude Include="data_set\structures\partition_layout.h" />
+    <ClInclude Include="core\configs\spatial_config.h" />
+    <ClInclude Include="data_set\structures\spatial_grid.h" />
+    <ClInclude Include="data_set\structures\bounds_ops.h" />
+    <ClInclude Include="core\common\grid_ops.h" />
+    <ClInclude Include="data_set\structures\window_ops.h" />
+    <ClInclude Include="data_set\structures\spatial_ops.h" />
+    <ClInclude Include="data_set\primitives\mol_ref.h" />
+    <ClInclude Include="data_set\primitives\mol_type.h" />
+    <ClInclude Include="data_set\primitives\mol_lj_ref_temp.h" />
+    <ClInclude Include="data_set\primitives\chunk.h" />
+    <ClInclude Include="physics\molecules\prep\2_molecules_chunk_sort_pipeline.cuh" />
+    <ClInclude Include="orchestration\init\lookup_builder_concept.h" />
+    <ClInclude Include="orchestration\init\lookup_manager.h" />
+    <ClInclude Include="orchestration\init\lookup_job.h" />
+    <ClInclude Include="physics\molecules\integration\molecules_integration_phase.cuh" />
+    <ClInclude Include="physics\bond\bond_consolidation_phase.cuh" />
+    <ClInclude Include="physics\bond\resolve\0_bond_dictionary_build_operation.cuh" />
+    <ClInclude Include="physics\bond\resolve\1_bond_formation_notes_operation.cuh" />
+    <ClInclude Include="physics\bond\resolve\2_bond_mutual_prune_operation.cuh" />
+    <ClInclude Include="physics\bond\resolve\3_bond_resolve_fused_operation.cuh" />
+    <ClInclude Include="physics\bond\bond_canonical_frame.cuh" />
+    <ClInclude Include="physics\bond\bond_book_math.cuh" />
+    <ClInclude Include="physics\bond\bond_birth_guard.cuh" />
+    <ClInclude Include="physics\bond\bond_birth_tag.cuh" />
+    <ClInclude Include="physics\bond\bond_obituary.cuh" />
+    <ClInclude Include="physics\bond\bond_zone_state.h" />
+    <ClInclude Include="physics\bond\bond_degree.cuh" />
+    <ClInclude Include="physics\bond\bond_liq_anchor.cuh" />
+    <ClInclude Include="physics\bond\bond_dict_lookup.cuh" />
+    <ClInclude Include="physics\bond\bond_death_drop.cuh" />
+    <ClInclude Include="physics\bond\forces\bond_interaction_operation.cuh" />
+    <ClInclude Include="physics\bond\lists\0_build_wall_list_operation.cuh" />
+    <ClInclude Include="physics\bond\lists\1_liq_bake_operation.cuh" />
+    <ClInclude Include="physics\bond\lists\2_build_wca_list_operation.cuh" />
+    <ClInclude Include="physics\bond\bond_preparation_phase.cuh" />
+    <ClInclude Include="physics\bond\bond_liq_bake_phase.cuh" />
+    <ClInclude Include="physics\bond\bond_wall_list_phase.cuh" />
+    <ClInclude Include="physics\bond\prep\0_bond_transfer_export_operation.cuh" />
+    <ClInclude Include="physics\bond\prep\1_bond_row_scatter_operation.cuh" />
+    <ClInclude Include="physics\molecules\prep\molecules_preparation_phase.cuh" />
+    <ClInclude Include="physics\molecules\prep\1_molecules_transfer_pipeline.cuh" />
+    <ClInclude Include="data_set\structures\molecules_workspace.h" />
+    <ClInclude Include="data_set\structures\domain_workspace.h" />
+    <ClInclude Include="data_set\structures\physics_constants_lookup.h" />
+    <ClInclude Include="data_set\structures\tools_lookup.h" />
+    <ClInclude Include="orchestration\init\physics_constants_builder.h" />
+    <ClInclude Include="data_set\structures\neighbor_chunk_bounds.h" />
+    <ClInclude Include="data_set\primitives\pack_4.h" />
+    <ClInclude Include="data_set\primitives\pack_4_concept.h" />
+    <ClInclude Include="core\configs\simulation_core_config.h" />
+    <ClInclude Include="domains\domain_set_controller.h" />
+    <ClInclude Include="orchestration\controllers\main_controller.h" />
+    <ClInclude Include="orchestration\controllers\tools_controller.h" />
+    <ClInclude Include="physics\tools\tools_state.h" />
+    <ClInclude Include="physics\tools\tool_anchor.cuh" />
+    <ClInclude Include="physics\update_activity.h" />
+    <ClInclude Include="orchestration\init\tools_lookup_builder.h" />
+    <ClInclude Include="core\configs\fields_config.h" />
+    <ClInclude Include="physics\fields\fields_state.h" />
+    <ClInclude Include="physics\debug_flags.h" />
+    <ClInclude Include="physics\molecules\lambda_state.h" />
+    <ClInclude Include="physics\molecules\lambda_tick.cuh" />
+    <ClInclude Include="core\configs\reactions_config.h" />
+    <ClInclude Include="core\substances\reaction_types.h" />
+    <ClInclude Include="core\substances\reaction_validator.h" />
+    <ClInclude Include="core\substances\reaction_catalog.h" />
+    <ClInclude Include="physics\reactions\reactions_state.h" />
+    <ClInclude Include="physics\reactions\reaction_hashes.cuh" />
+    <ClInclude Include="physics\collisions\collision_format.cuh" />
+    <ClInclude Include="physics\collisions\collision_pairing.cuh" />
+    <ClInclude Include="physics\collisions\collision_decide.cuh" />
+    <ClInclude Include="physics\collisions\collision_pass.cuh" />
+    <ClInclude Include="physics\collisions\collision_tail_execute.cuh" />
+    <ClInclude Include="orchestration\controllers\reactions_controller.h" />
+    <ClInclude Include="core\configs\mech_config.h" />
+    <ClInclude Include="physics\mech\mech_state.h" />
+    <ClInclude Include="physics\mech\registry_refresh_operation.cuh" />
+    <ClInclude Include="physics\molecules\integration\zero_accumulators_operation.cuh" />
+    <ClInclude Include="physics\tracking\tracked_table.h" />
+    <ClInclude Include="physics\tracking\tracked_table.cuh" />
+    <ClInclude Include="orchestration\controllers\tracked_debug_query.h" />
+    <ClInclude Include="physics\mech\body_resolve_operation.cuh" />
+    <ClInclude Include="physics\mech\spark_operation.cuh" />
+    <ClInclude Include="physics\mech\apply_removals_operation.cuh" />
+    <ClInclude Include="physics\mech\tunnel_weigh_operation.cuh" />
+    <ClInclude Include="physics\mech\tunnel_commit_operation.cuh" />
+    <ClInclude Include="orchestration\controllers\mech_controller.h" />
+    <ClInclude Include="orchestration\controllers\mech_persistence.h" />
+    <ClInclude Include="core\configs\zones_config.h" />
+    <ClInclude Include="physics\zones\zones_state.h" />
+    <ClInclude Include="physics\zones\zones_candidates.cuh" />
+    <ClInclude Include="physics\zones\zones_census_operation.cuh" />
+    <ClInclude Include="physics\zones\zones_sink_operation.cuh" />
+    <ClInclude Include="physics\zones\zones_commit_operation.cuh" />
+    <ClInclude Include="orchestration\controllers\zones_controller.h" />
+    <ClInclude Include="orchestration\controllers\zones_persistence.h" />
+    <ClInclude Include="data_set\structures\measurement_workspace.h" />
+    <ClInclude Include="physics\measurement\energymeter_state.h" />
+    <ClInclude Include="physics\measurement\energymeter_phase.cuh" />
+    <ClInclude Include="physics\measurement\energymeter_bond_pass.cuh" />
+    <ClInclude Include="physics\measurement\energymeter_fields.cuh" />
+    <ClInclude Include="orchestration\controllers\energymeter_controller.h" />
+    <ClInclude Include="physics\fields\field_kernel_table.h" />
+    <ClInclude Include="physics\fields\fields_preparation_phase.cuh" />
+    <ClInclude Include="physics\fields\fields_apply_phase.cuh" />
+    <ClInclude Include="physics\fields\grid\field_splat.cuh" />
+    <ClInclude Include="physics\fields\grid\field_convolve.cuh" />
+    <ClInclude Include="physics\fields\gravity\gravity_domain_com.cuh" />
+    <ClInclude Include="physics\fields\gravity\gravity_sample.cuh" />
+    <ClInclude Include="physics\fields\coulomb\coulomb_charge_sites.cuh" />
+    <ClInclude Include="physics\fields\coulomb\coulomb_pair.cuh" />
+    <ClInclude Include="physics\fields\coulomb\coulomb_grid.cuh" />
+    <ClInclude Include="orchestration\controllers\fields_controller.h" />
+    <ClInclude Include="physics\tools\temperature_field.cuh" />
+    <ClInclude Include="physics\tools\thermostat_apply.cuh" />
+    <ClInclude Include="physics\tools\thermostat_phase.cuh" />
+    <ClInclude Include="physics\tools\force_hand_operation.cuh" />
+    <ClInclude Include="orchestration\controllers\command_inbox.h" />
+    <ClInclude Include="orchestration\controllers\tempo_controller.h" />
+    <ClInclude Include="core\common\camera_info.h" />
+    <ClInclude Include="core\common\scope_exit.h" />
+    <ClInclude Include="data_set\structures\chunk_index_counting_policies.h" />
+    <ClInclude Include="core\common\nvtx_profiling.h" />
+    <ClInclude Include="data_set\structures\current_domains_data.h" />
+    <ClInclude Include="domains\active_domains_bridge.h" />
+   <ClInclude Include="data_set\structures\domains_particle_offset.h" />
+    <ClInclude Include="core\configs\domains_config.h" />
+    <ClInclude Include="core\configs\energy_config.h" />
+    <ClInclude Include="core\configs\save_config.h" />
+    <ClInclude Include="physics\helpers\domains_tiling.h" />
+    <ClInclude Include="physics\helpers\energy_helpers.cuh" />
+    <ClInclude Include="physics\energy\exchange_state.h" />
+    <ClInclude Include="physics\energy\exchange_phase.cuh" />
+  <ClInclude Include="domains\domain_topology.h" />
+    <ClInclude Include="data_set\structures\domain.h" />
+    <ClInclude Include="data_set\structures\domain_accessor.cuh" />
+    <ClInclude Include="domains\worldgen\empty_world_strategy.h" />
+    <ClInclude Include="data_set\primitives\fixed_point.h" />
+    <ClInclude Include="core\common\floor.h" />
+    <ClInclude Include="data_set\primitives\exp_index_counter.h" />
+    <ClInclude Include="core\configs\bond_wca_config.h" />
+    <ClInclude Include="core\configs\lj_config.h" />
+    <ClInclude Include="core\configs\molecules_config.h" />
+    <ClInclude Include="data_set\primitives\range.h" />
+    <ClInclude Include="data_set\primitives\scalar.h" />
+    <ClInclude Include="shared_structures.h" />
+    <ClInclude Include="core\configs\project_config.h" />
+    <ClInclude Include="core\common\global_position.h" />
+    <ClInclude Include="data_set\primitives\half.h" />
+    <ClInclude Include="physics\molecules\prep\2_transfer_molecules_operation.cuh" />
+    <ClInclude Include="physics\molecules\prep\1_scatter_molecules_by_chunks_operation.cuh" />
+    <ClInclude Include="data_set\primitives\pairlist_partners_6.h" />
+    <ClInclude Include="core\common\block_prefix_scan.cuh" />
+    <ClInclude Include="core\common\mini_prefixsum_kernel.cuh" />
+   <ClInclude Include="physics\physics_aliases.h" />
+   <ClInclude Include="core\configs\physics_config.h" />
+    <ClInclude Include="orchestration\api\Sim.h" />
+    <ClInclude Include="orchestration\controllers\simulation_controller.h" />
+    <ClInclude Include="orchestration\init\simulation_initializer.h" />
+    <ClInclude Include="orchestration\init\vram_budget.h" />
+    <ClInclude Include="orchestration\api\sim_api.h" />
+    <ClInclude Include="orchestration\api\api_error_state.h" />
+    <ClInclude Include="core\substances\substance_types.h" />
+    <ClInclude Include="core\substances\substance_shared_types.h" />
+    <ClInclude Include="core\substances\substances_data.h" />
+    <ClInclude Include="data_set\primitives\molecule_packing.h" />
+    <ClInclude Include="core\substances\substance_catalog.h" />
+    <ClInclude Include="core\substances\substance_derivation.h" />
+    <ClInclude Include="core\substances\substance_validator.h" />
+    <ClInclude Include="core\configs\validation_config.h" />
+    <ClInclude Include="orchestration\init\settings_catalog.h" />
+    <ClInclude Include="domains\worldgen\strategy_factory.h" />
+    <ClInclude Include="domains\worldgen\bond_lattice_fill_strategy.h" />
+    <ClInclude Include="domains\worldgen\uniform_fill_strategy.h" />
+    <ClInclude Include="domains\worldgen\uniform_domain_particle_filler.h" />
+    <ClInclude Include="domains\worldgen\flow_fill_strategy.h" />
+    <ClInclude Include="domains\worldgen\flow_fill_domain_particle_filler.h" />
+    <ClInclude Include="data_set\primitives\vec2.h" />
+    <ClInclude Include="core\common\display_mode.h" />
+    <ClInclude Include="visual\speed_encoding.cuh" />
+    <ClInclude Include="visual\snapshot\snapshot.h" />
+    <ClInclude Include="visual\snapshot\snapshot_buffer.h" />
+    <ClInclude Include="visual\snapshot\snapshot_gather_operation.cuh" />
+    <ClInclude Include="visual\snapshot\bond_gather_operation.cuh" />
+    <ClInclude Include="visual\snapshot\snapshot_publisher.h" />
+    <ClInclude Include="data_set\primitives\raw_particle.h" />
+    <ClInclude Include="visual\unity\unity_buffer_filler.h" />
+    <ClInclude Include="visual\unity\unity_buffer_fill_operation.cuh" />
+    <ClInclude Include="domains\content\content_import.h" />
+    <ClInclude Include="domains\content\domain_content_editor.h" />
+    <ClInclude Include="physics\world_simulation_manager.h" />
+    <ClInclude Include="data_set\structures\spawn_buffer.h" />
+    <ClInclude Include="domains\content\spawn_molecules_kernel.cuh" />
+    <ClInclude Include="domains\content\content_removals.h" />
+    <ClInclude Include="domains\content\remove_rects_operation.cuh" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="orchestration\api\sim_api.cpp" />
+    <ClCompile Include="core\substances\substance_catalog.cpp" />
+    <ClCompile Include="core\substances\substance_validator.cpp" />
+    <ClCompile Include="core\substances\reaction_validator.cpp" />
+    <ClCompile Include="core\substances\reaction_catalog.cpp" />
+    <ClCompile Include="orchestration\init\settings_catalog.cpp" />
+    <ClCompile Include="orchestration\controllers\mech_persistence.cpp" />
+    <ClCompile Include="orchestration\controllers\zones_persistence.cpp" />
+    <ClCompile Include="domains\worldgen\strategy_factory.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="SharedDefs\FillStrategyParameters.sdef" />
+    <None Include="SharedDefs\LibraryConstants.sdef" />
+    <None Include="SharedDefs\SimSettingsStructures.sdef" />
+    <None Include="SharedDefs\UnityRenderSettings.sdef" />
+    <None Include="SharedDefs\SpawnStructures.sdef" />
+    <None Include="SharedDefs\MechStructures.sdef" />
+    <None Include="SharedDefs\ZoneStructures.sdef" />
+    <None Include="substances.json" />
+  </ItemGroup>
+  <ItemGroup>
+   <CudaCompile Include="domains\domain_set_controller.cu" />
+    <CudaCompile Include="orchestration\controllers\main_controller.cu" />
+    <CudaCompile Include="orchestration\controllers\tools_controller.cu" />
+    <CudaCompile Include="orchestration\controllers\fields_controller.cu" />
+    <CudaCompile Include="orchestration\controllers\reactions_controller.cu" />
+    <CudaCompile Include="orchestration\controllers\mech_controller.cu" />
+    <CudaCompile Include="orchestration\controllers\zones_controller.cu" />
+    <CudaCompile Include="orchestration\controllers\energymeter_controller.cu" />
+    <CudaCompile Include="core\log\gpu_log_session.cu" />
+    <CudaCompile Include="orchestration\api\Sim.cu" />
+    <CudaCompile Include="orchestration\controllers\simulation_controller.cu" />
+    <CudaCompile Include="orchestration\init\simulation_initializer.cu" />
+    <CudaCompile Include="orchestration\init\vram_budget.cu" />
+    <CudaCompile Include="domains\worldgen\bond_lattice_fill_strategy.cu" />
+    <CudaCompile Include="domains\worldgen\uniform_fill_strategy.cu" />
+    <CudaCompile Include="domains\worldgen\uniform_domain_particle_filler.cu" />
+    <CudaCompile Include="domains\worldgen\flow_fill_strategy.cu" />
+    <CudaCompile Include="domains\worldgen\flow_fill_domain_particle_filler.cu" />
+    <CudaCompile Include="visual\snapshot\snapshot_buffer.cu" />
+    <CudaCompile Include="visual\snapshot\snapshot_publisher.cu" />
+    <CudaCompile Include="visual\unity\unity_buffer_filler.cu" />
+    <CudaCompile Include="domains\content\domain_content_editor.cu" />
+    <CudaCompile Include="physics\molecules\prep\unfold_chunk_indices.cuh" />
+    <CudaCompile Include="physics\world_simulation_manager.cu" />
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{2B6C7C15-97DE-4D09-8946-C178080D9723}</ProjectGuid>
+    <RootNamespace>Sim</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+    <Import Project="$(VCTargetsPath)\BuildCustomizations\CUDA 13.1.props" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="..\common_build.props" />
+    <Import Project="..\external\spdlog_integration.props" />
+    <Import Project="..\external\lz4_integration.props" />
+    <Import Project="..\external\nlohmann_json_integration.props" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="..\common_build.props" />
+    <Import Project="..\external\spdlog_integration.props" />
+    <Import Project="..\external\lz4_integration.props" />
+    <Import Project="..\external\nlohmann_json_integration.props" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <LinkIncremental>true</LinkIncremental>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <PreprocessorDefinitions>_DEBUG;_CONSOLE;FMT_UNICODE=0;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>%(AdditionalIncludeDirectories);$(CudaToolkitIncludeDir);$(ProjectDir);$(ProjectDir)\SharedDefs\;$(SolutionDir)InfiniteGpuWorld\;$(SolutionDir)GCore\</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <SubSystem>Console</SubSystem>
+      <AdditionalDependencies>cudart_static.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;comdlg32.lib;advapi32.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;odbc32.lib;odbccp32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <CudaCompile>
+      <GenerateRelocatableDeviceCode>false</GenerateRelocatableDeviceCode>
+      <FastMath>true</FastMath>
+      <GenerateLineInfo>true</GenerateLineInfo>
+      <AdditionalOptions>-G --use_fast_math -std=c++20 -Xcompiler "/std:c++20"</AdditionalOptions>
+    </CudaCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>NDEBUG;_CONSOLE;FMT_UNICODE=0;PC_NVTX_ENABLED;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>%(AdditionalIncludeDirectories);$(CudaToolkitIncludeDir);$(ProjectDir);$(ProjectDir)\SharedDefs\;$(SolutionDir)InfiniteGpuWorld\;$(SolutionDir)GCore\</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <SubSystem>Console</SubSystem>
+      <AdditionalDependencies>cudart_static.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;comdlg32.lib;advapi32.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;odbc32.lib;odbccp32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <CudaCompile>
+      <GenerateRelocatableDeviceCode>false</GenerateRelocatableDeviceCode>
+      <FastMath>true</FastMath>
+      <Defines>FMT_UNICODE=0;PC_NVTX_ENABLED;%(Defines)</Defines>
+      <AdditionalOptions>-O3 --use_fast_math -Xptxas=-v,-warn-spills -std=c++20 -Xcompiler "/std:c++20"</AdditionalOptions>
+      <SplitCompile>MaxThreads</SplitCompile>
+    </CudaCompile>
+  </ItemDefinitionGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+    <Import Project="$(VCTargetsPath)\BuildCustomizations\CUDA 13.1.targets" />
+  </ImportGroup>
+  <ItemGroup>
+    <Text Include="gpu_log_readme.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\InfiniteGpuWorld\InfiniteGpuWorld.vcxproj">
+      <Project>{7E4A1D26-9C3B-4E8F-A5D0-42B8C1F6E973}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <!-- Post-build: substances.json next to the binaries (SimTests reads it from OutDir). -->
+  <Target Name="CopySubstancesToOutDir" AfterTargets="Build">
+    <Copy SourceFiles="$(ProjectDir)substances.json" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
+  </Target>
+</Project>

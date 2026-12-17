@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="core">
+      <UniqueIdentifier>{a1e5c8d2-3f6b-4a90-b7c4-9d2e8f1a5b63}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="active">
+      <UniqueIdentifier>{b2f6d9e3-4a7c-4b01-c8d5-0e3f9a2b6c74}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="storage">
+      <UniqueIdentifier>{c3a7e0f4-5b8d-4c12-d9e6-1f4a0b3c7d85}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="core\io_utils.h">
+      <Filter>core</Filter>
+    </ClInclude>
+    <ClInclude Include="core\error_sink.h">
+      <Filter>core</Filter>
+    </ClInclude>
+    <ClInclude Include="core\domain_grid_rect.h">
+      <Filter>core</Filter>
+    </ClInclude>
+    <ClInclude Include="core\directions_operations.h">
+      <Filter>core</Filter>
+    </ClInclude>
+    <ClInclude Include="core\uni_pos.h">
+      <Filter>core</Filter>
+    </ClInclude>
+    <ClInclude Include="core\uni_pos_std_hash.h">
+      <Filter>core</Filter>
+    </ClInclude>
+    <ClInclude Include="core\igw_config.h">
+      <Filter>core</Filter>
+    </ClInclude>
+    <ClInclude Include="core\domain_offset.h">
+      <Filter>core</Filter>
+    </ClInclude>
+    <ClInclude Include="active\active_domains_index.h">
+      <Filter>active</Filter>
+    </ClInclude>
+    <ClInclude Include="active\domains_index.h">
+      <Filter>active</Filter>
+    </ClInclude>
+    <ClInclude Include="active\domain_working_set.h">
+      <Filter>active</Filter>
+    </ClInclude>
+    <ClInclude Include="active\neighbors_manager.h">
+      <Filter>active</Filter>
+    </ClInclude>
+    <ClInclude Include="active\domains_update_calculator.h">
+      <Filter>active</Filter>
+    </ClInclude>
+    <ClInclude Include="active\constant_active_domains_registry.h">
+      <Filter>active</Filter>
+    </ClInclude>
+    <ClInclude Include="active\domain_pointers.h">
+      <Filter>active</Filter>
+    </ClInclude>
+    <ClInclude Include="active\domain_neighbors.h">
+      <Filter>active</Filter>
+    </ClInclude>
+    <ClInclude Include="active\triple_array_layout.h">
+      <Filter>active</Filter>
+    </ClInclude>
+    <ClInclude Include="storage\storage_controller.h">
+      <Filter>storage</Filter>
+    </ClInclude>
+    <ClInclude Include="storage\spatial_page_manager.h">
+      <Filter>storage</Filter>
+    </ClInclude>
+    <ClInclude Include="storage\spatial_page.h">
+      <Filter>storage</Filter>
+    </ClInclude>
+    <ClInclude Include="storage\async_page_transfer.h">
+      <Filter>storage</Filter>
+    </ClInclude>
+    <ClInclude Include="storage\page_io.h">
+      <Filter>storage</Filter>
+    </ClInclude>
+    <ClInclude Include="storage\domain_slot_layout.h">
+      <Filter>storage</Filter>
+    </ClInclude>
+    <ClInclude Include="storage\domain_initializer.h">
+      <Filter>storage</Filter>
+    </ClInclude>
+    <ClInclude Include="storage\domain_content_provider.h">
+      <Filter>storage</Filter>
+    </ClInclude>
+    <ClInclude Include="infinite_gpu_world.h" />
+    <ClInclude Include="rebuild_protocol.h" />
+    <ClInclude Include="typed_world.h" />
+    <ClInclude Include="core\accessor.cuh">
+      <Filter>core</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+  </ItemGroup>
+  <ItemGroup>
+    <CudaCompile Include="active\active_domains_index.cu">
+      <Filter>active</Filter>
+    </CudaCompile>
+    <CudaCompile Include="active\domains_index.cu">
+      <Filter>active</Filter>
+    </CudaCompile>
+    <CudaCompile Include="active\domain_working_set.cu">
+      <Filter>active</Filter>
+    </CudaCompile>
+    <CudaCompile Include="active\neighbors_manager.cu">
+      <Filter>active</Filter>
+    </CudaCompile>
+    <CudaCompile Include="active\domains_update_calculator.cu">
+      <Filter>active</Filter>
+    </CudaCompile>
+    <CudaCompile Include="storage\storage_controller.cu">
+      <Filter>storage</Filter>
+    </CudaCompile>
+    <CudaCompile Include="storage\spatial_page_manager.cu">
+      <Filter>storage</Filter>
+    </CudaCompile>
+    <CudaCompile Include="storage\page_io.cu">
+      <Filter>storage</Filter>
+    </CudaCompile>
+    <CudaCompile Include="storage\domain_initializer.cu">
+      <Filter>storage</Filter>
+    </CudaCompile>
+    <CudaCompile Include="infinite_gpu_world.cu" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,245 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{74378036-7B3C-4A42-8D9F-E3721DA178AB}</ProjectGuid>
+    <RootNamespace>SimTests</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+    <Import Project="$(VCTargetsPath)\BuildCustomizations\CUDA 13.1.props" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="..\common_build.props" />
+    <Import Project="..\external\spdlog_integration.props" />
+    <Import Project="..\external\lz4_integration.props" />
+    <Import Project="..\external\nlohmann_json_integration.props" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="..\common_build.props" />
+    <Import Project="..\external\spdlog_integration.props" />
+    <Import Project="..\external\lz4_integration.props" />
+    <Import Project="..\external\nlohmann_json_integration.props" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <LinkIncremental>true</LinkIncremental>
+    <IncludePath>$(VC_IncludePath);$(WindowsSDK_IncludePath);$(ProjectDir);$(SolutionDir)\Sim;$(SolutionDir)\Sim\SharedDefs\;$(SolutionDir)\InfiniteGpuWorld;$(SolutionDir)\GCore</IncludePath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <LinkIncremental>false</LinkIncremental>
+    <IncludePath>$(VC_IncludePath);$(WindowsSDK_IncludePath);$(ProjectDir);$(SolutionDir)\Sim;$(SolutionDir)\Sim\SharedDefs\;$(SolutionDir)\InfiniteGpuWorld;$(SolutionDir)\GCore</IncludePath>
+  </PropertyGroup>
+  <!-- ========== DEBUG: ItemDefinitionGroup ========== -->
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <PreprocessorDefinitions>_DEBUG;_CONSOLE;FMT_UNICODE=0;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <SubSystem>Console</SubSystem>
+      <AdditionalDependencies>Sim.lib;InfiniteGpuWorld.lib;cudart_static.lib;nvml.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;comdlg32.lib;advapi32.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;odbc32.lib;odbccp32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories);$(CudaToolkitLibDir);$(SolutionDir)\x64\$(Configuration)\</AdditionalLibraryDirectories>
+    </Link>
+    <CudaCompile>
+      <Include>$(ProjectDir);$(SolutionDir)\Sim;$(SolutionDir)\Sim\SharedDefs\;$(SolutionDir)\InfiniteGpuWorld;$(SolutionDir)\GCore</Include>
+      <AdditionalDeps>$(SolutionDir)\Sim</AdditionalDeps>
+      <AdditionalOptions>-G -std=c++20 -Xcompiler "/std:c++20 /utf-8"</AdditionalOptions>
+    </CudaCompile>
+    <CudaLink>
+      <AdditionalLibraryDirectories>$(CudaToolkitBinDir)/crt; $(SolutionDir)\x64\Debug</AdditionalLibraryDirectories>
+      <AdditionalDependencies>Sim.dll;Sim.lib;</AdditionalDependencies>
+    </CudaLink>
+  </ItemDefinitionGroup>
+  <!-- ========== RELEASE: ItemDefinitionGroup ========== -->
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>NDEBUG;_CONSOLE;FMT_UNICODE=0;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <SubSystem>Console</SubSystem>
+      <AdditionalDependencies>Sim.lib;InfiniteGpuWorld.lib;cudart_static.lib;nvml.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;comdlg32.lib;advapi32.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;odbc32.lib;odbccp32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories);$(CudaToolkitLibDir);$(SolutionDir)\x64\$(Configuration)\</AdditionalLibraryDirectories>
+    </Link>
+    <CudaCompile>
+      <Include>$(ProjectDir);$(SolutionDir)\Sim;$(SolutionDir)\Sim\SharedDefs\;$(SolutionDir)\InfiniteGpuWorld;$(SolutionDir)\GCore</Include>
+      <AdditionalDeps>$(SolutionDir)\Sim</AdditionalDeps>
+      <AdditionalOptions>-O3 --use_fast_math -Xptxas=-v,-warn-spills -std=c++20 -Xcompiler "/std:c++20 /utf-8" %(AdditionalOptions)</AdditionalOptions>
+    </CudaCompile>
+    <CudaLink>
+      <AdditionalLibraryDirectories>$(CudaToolkitBinDir)/crt; $(SolutionDir)\x64\Release</AdditionalLibraryDirectories>
+      <AdditionalDependencies>Sim.dll;Sim.lib;</AdditionalDependencies>
+    </CudaLink>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <CudaCompile Include="common\scenario_utils.cu" />
+    <CudaCompile Include="scenarios\stress_test.cu" />
+    <CudaCompile Include="scenarios\saveload_test.cu" />
+    <CudaCompile Include="scenarios\playpause_test.cu" />
+    <CudaCompile Include="scenarios\vrambudget_test.cu" />
+    <CudaCompile Include="scenarios\constactive_test.cu" />
+    <CudaCompile Include="scenarios\tracked_table_test.cu" />
+    <CudaCompile Include="scenarios\bondstorage_test.cu" />
+    <CudaCompile Include="scenarios\bondrupture_test.cu" />
+    <CudaCompile Include="scenarios\bondphys_test.cu" />
+    <CudaCompile Include="scenarios\demo_test.cu" />
+    <CudaCompile Include="scenarios\solidauth_test.cu" />
+    <CudaCompile Include="scenarios\palette_test.cu" />
+    <CudaCompile Include="scenarios\spawnskin_test.cu" />
+    <CudaCompile Include="scenarios\bondreact_test.cu" />
+    <CudaCompile Include="scenarios\bondinherit_test.cu" />
+    <CudaCompile Include="scenarios\pauseinv_test.cu" />
+    <CudaCompile Include="scenarios\spark_test.cu" />
+    <CudaCompile Include="scenarios\zones_test.cu" />
+    <CudaCompile Include="scenarios\layerdisplay_test.cu" />
+    <CudaCompile Include="scenarios\bondvis_test.cu" />
+    <CudaCompile Include="scenarios\engine_test.cu" />
+    <CudaCompile Include="scenarios\gears_test.cu" />
+    <CudaCompile Include="scenarios\steam_test.cu" />
+    <CudaCompile Include="scenarios\bondheat_test.cu" />
+    <CudaCompile Include="scenarios\bondformation_test.cu" />
+    <CudaCompile Include="scenarios\bondlatch_test.cu" />
+    <CudaCompile Include="scenarios\bondbody_test.cu" />
+    <CudaCompile Include="scenarios\bonddrift_test.cu" />
+    <CudaCompile Include="scenarios\energyledger_test.cu" />
+    <CudaCompile Include="scenarios\energymeter_test.cu" />
+    <CudaCompile Include="scenarios\fissioncal_test.cu" />
+    <CudaCompile Include="scenarios\betascan_test.cu" />
+    <CudaCompile Include="scenarios\thermo_test.cu" />
+    <CudaCompile Include="scenarios\gravity_smoke_test.cu" />
+    <CudaCompile Include="scenarios\q16_test.cu" />
+    <CudaCompile Include="scenarios\shmem_test.cu" />
+    <CudaCompile Include="scenarios\memcheck_test.cu" />
+    <CudaCompile Include="scenarios\ljfuse_test.cu" />
+    <CudaCompile Include="scenarios\genhook_test.cu" />
+    <CudaCompile Include="scenarios\determinism_test.cu" />
+    <CudaCompile Include="scenarios\golden_test.cu" />
+    <CudaCompile Include="scenarios\saveloadeq_test.cu" />
+    <CudaCompile Include="scenarios\fields_test.cu" />
+    <CudaCompile Include="scenarios\gravity_test.cu" />
+    <CudaCompile Include="scenarios\coulomb_test.cu" />
+    <CudaCompile Include="scenarios\reactions_test.cu" />
+    <CudaCompile Include="scenarios\openworld_test.cu" />
+    <CudaCompile Include="scenarios\twolayer_test.cu" />
+    <CudaCompile Include="scenarios\mech_test.cu" />
+    <CudaCompile Include="bench\kernel_bench.cu" />
+    <CudaCompile Include="bench\throughput_bench.cu" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="scenarios\substances_test.cpp" />
+    <ClCompile Include="scenarios\rebuildproto_test.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="harness.h" />
+    <ClInclude Include="common\scenario_utils.h" />
+    <ClInclude Include="common\worldgen_json.h" />
+    <ClInclude Include="common\dump_formats.h" />
+    <ClInclude Include="common\bond_dump.h" />
+    <ClInclude Include="common\lmol_compare.h" />
+    <ClInclude Include="scenarios\determinism_test.h" />
+    <ClInclude Include="scenarios\golden_test.h" />
+    <ClInclude Include="scenarios\saveloadeq_test.h" />
+    <ClInclude Include="scenarios\stress_test.h" />
+    <ClInclude Include="scenarios\saveload_test.h" />
+    <ClInclude Include="scenarios\playpause_test.h" />
+    <ClInclude Include="scenarios\vrambudget_test.h" />
+    <ClInclude Include="scenarios\constactive_test.h" />
+    <ClInclude Include="scenarios\tracked_table_test.h" />
+    <ClInclude Include="scenarios\bondstorage_test.h" />
+    <ClInclude Include="scenarios\bondrupture_test.h" />
+    <ClInclude Include="scenarios\bondphys_test.h" />
+    <ClInclude Include="scenarios\demo_test.h" />
+    <ClInclude Include="scenarios\solidauth_test.h" />
+    <ClInclude Include="scenarios\palette_test.h" />
+    <ClInclude Include="scenarios\spawnskin_test.h" />
+    <ClInclude Include="scenarios\bondreact_test.h" />
+    <ClInclude Include="scenarios\bondinherit_test.h" />
+    <ClInclude Include="scenarios\pauseinv_test.h" />
+    <ClInclude Include="scenarios\spark_test.h" />
+    <ClInclude Include="scenarios\zones_test.h" />
+    <ClInclude Include="scenarios\layerdisplay_test.h" />
+    <ClInclude Include="scenarios\bondvis_test.h" />
+    <ClInclude Include="scenarios\engine_test.h" />
+    <ClInclude Include="scenarios\gears_test.h" />
+    <ClInclude Include="scenarios\steam_test.h" />
+    <ClInclude Include="scenarios\gears_wheels.cuh" />
+    <ClInclude Include="scenarios\gears_measure.cuh" />
+    <ClInclude Include="common\engine_geometry.h" />
+    <ClInclude Include="common\engine_blueprint.h" />
+    <ClInclude Include="scenarios\bondheat_test.h" />
+    <ClInclude Include="scenarios\bondformation_test.h" />
+    <ClInclude Include="scenarios\bondlatch_test.h" />
+    <ClInclude Include="scenarios\bondbody_test.h" />
+    <ClInclude Include="scenarios\bonddrift_test.h" />
+    <ClInclude Include="scenarios\energyledger_test.h" />
+    <ClInclude Include="scenarios\energymeter_test.h" />
+    <ClInclude Include="common\meter_file.h" />
+    <ClInclude Include="scenarios\fissioncal_test.h" />
+    <ClInclude Include="scenarios\betascan_test.h" />
+    <ClInclude Include="scenarios\thermo_test.h" />
+    <ClInclude Include="scenarios\gravity_smoke_test.h" />
+    <ClInclude Include="scenarios\q16_test.h" />
+    <ClInclude Include="scenarios\shmem_test.h" />
+    <ClInclude Include="scenarios\memcheck_test.h" />
+    <ClInclude Include="scenarios\ljfuse_test.h" />
+    <ClInclude Include="scenarios\genhook_test.h" />
+    <ClInclude Include="scenarios\rebuildproto_test.h" />
+    <ClInclude Include="scenarios\substances_test.h" />
+    <ClInclude Include="scenarios\fields_test.h" />
+    <ClInclude Include="scenarios\gravity_test.h" />
+    <ClInclude Include="scenarios\coulomb_test.h" />
+    <ClInclude Include="scenarios\reactions_test.h" />
+    <ClInclude Include="scenarios\openworld_test.h" />
+    <ClInclude Include="scenarios\twolayer_test.h" />
+    <ClInclude Include="scenarios\mech_test.h" />
+    <ClInclude Include="bench\kernel_bench.h" />
+    <ClInclude Include="bench\throughput_bench.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Sim\Sim.vcxproj">
+      <Project>{2b6c7c15-97de-4d09-8946-c178080d9723}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+    <Import Project="$(VCTargetsPath)\BuildCustomizations\CUDA 13.1.targets" />
+  </ImportGroup>
+</Project>
+
+

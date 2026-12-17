@@ -1,0 +1,9 @@
+﻿STRUCT( LibraryConstants,
+    FIELD(float, sigma)
+    FIELD(float, domainWidth)
+    FIELD(float, domainHeight)
+    FIELD(int  , chunksInDomainX)
+    FIELD(int  , chunksInDomainY)
+    FIELD(int  , maxActiveDomains)
+    FIELD(int  , maxViewedDomains)
+)

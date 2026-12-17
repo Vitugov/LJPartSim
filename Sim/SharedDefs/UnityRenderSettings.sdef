@@ -1,0 +1,8 @@
+STRUCT( UnityRenderSettings,
+    FIELD(int  , particleBufferSize)     // capacity in RawParticle instances
+    FIELD(void*, particleBuffer)         // single unified particle GraphicsBuffer
+    FIELD(int  , snapshotMetaBufferSize) // element count of the meta StructuredBuffer
+    FIELD(void*, snapshotMetaBuffer)     // [mode, count, layerMode, bondCount] written by the fill pass
+    FIELD(int  , bondBufferSize)         // capacity in RawBond segments (0 = no bonds drawn)
+    FIELD(void*, bondBuffer)             // bond segment GraphicsBuffer (RawBond, 20 B)
+)

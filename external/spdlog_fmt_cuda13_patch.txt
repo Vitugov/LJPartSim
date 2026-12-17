@@ -1,0 +1,41 @@
+SPDLOG FMT PATCH - CUDA 13.1 COMPATIBILITY
+=====================================================
+
+spdlog is VENDORED as plain files under external/spdlog (include/ + LICENSE only;
+it used to be a git submodule). The patch below is ALREADY APPLIED to the
+committed copy -- you do NOT need to do anything for a normal build/clone.
+
+WHY THE PATCH EXISTS
+--------------------
+File: external/spdlog/include/spdlog/fmt/bundled/format.h
+Method: fractional_part_rounding_thresholds(int index)
+
+Upstream returns a character indexed out of a UTF-32 string literal:
+  return U"\x9999999a\x828f5c29\x80418938\x80068db9\x8000a7c6\x800010c7"
+         U"\x800001ae\x8000002b"[index];
+nvcc (CUDA 13.1) rejects this with "error : character value is out of range"
+because the \x escapes exceed the char32_t range. Plain MSVC accepts it, which
+is why the break only shows up in the CUDA translation units (e.g. gpu_log_session.cu).
+
+The patch replaces the literal with an equivalent switch returning the same
+uint32_t values -- identical behavior, no UTF-32 literal:
+
+  constexpr auto fractional_part_rounding_thresholds(int index) -> uint32_t {
+      switch (index) {
+          case 0: return 0x9999999a;
+          case 1: return 0x828f5c29;
+          case 2: return 0x80418938;
+          case 3: return 0x80068db9;
+          case 4: return 0x8000a7c6;
+          case 5: return 0x800010c7;
+          case 6: return 0x800001ae;
+          case 7: return 0x8000002b;
+          default: return 0;
+      }
+  }
+
+WHEN BUMPING SPDLOG
+-------------------
+If you replace external/spdlog/include with a newer upstream release, re-apply
+the same edit to fmt/bundled/format.h (the method may move lines), otherwise the
+CUDA build will fail again. Current vendored version: v1.17.0.

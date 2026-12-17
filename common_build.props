@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shared build settings of the three compiling projects (Sim, InfiniteGpuWorld,
+     SimTests): the single point for the language standard, CRT flavor, CUDA
+     target/codegen and the FMT_UNICODE define. The logging facade (gcore) is
+     compiled into TUs of ALL projects — these settings drifting apart between
+     projects would be a silent source of ODR/fmt surprises, so they live here,
+     not in per-project ItemDefinitionGroups. Per-project settings (rdc, fast
+     math, warnings, optimization, include dirs) stay in the projects. -->
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <CudaCompile>
+      <TargetMachinePlatform>64</TargetMachinePlatform>
+      <CodeGeneration>compute_80,sm_80</CodeGeneration>
+      <Defines>FMT_UNICODE=0;%(Defines)</Defines>
+    </CudaCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Debug'">
+    <ClCompile>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+    </ClCompile>
+    <CudaCompile>
+      <Runtime>MTd</Runtime>
+    </CudaCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Release'">
+    <ClCompile>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+    </ClCompile>
+    <CudaCompile>
+      <Runtime>MT</Runtime>
+    </CudaCompile>
+  </ItemDefinitionGroup>
+</Project>

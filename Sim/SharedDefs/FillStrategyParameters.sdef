@@ -1,0 +1,43 @@
+﻿STRUCT( UniformFillStrategyParameters,
+    FIELD(int , particleType)
+    FIELD(float, densityFactor)
+    FIELD(float, temperatureFactor)
+    FIELD(uint , seed)
+)
+
+STRUCT( EmptyStrategyParameters,
+    FIELD(int , dummy)
+)
+
+STRUCT( FlowFillStrategyParameters,
+    FIELD(int  , particleType)
+    FIELD(float, densityFactor)
+    FIELD(float, flowSpeed)
+    FIELD(float, direction)
+    FIELD(uint , seed)
+)
+
+// Bond storage test fill (docs/bond_storage_plan.md §4): the uniform lattice
+// + STATIC bonds among lattice neighbors stamped at generation + per-molecule
+// birth-hash tags folded with the domain's WORLD position (template-identical
+// domains must NOT share a tag set). Requires a bond-enabled world — init
+// rejects it loudly otherwise. The graph is HEXAGONAL (degree 6) — the COMPLETE
+// nearest-neighbour set of the filler's triangular geometry (schema Б′,
+// 2026-07-25; it used to bond only 4 of the 6 contacts — a valid but incomplete
+// subgraph, every edge still at the nearest-neighbour distance).
+// latticeBonds (dynamics plan §C5, additive; absent = 1):
+// 0 = stamp TAGS + catalog mappings only, NO bond records — the
+// "bond-capable gas" the formation scene condenses (tags are write-once
+// birth fields; a tagless molecule can never bond).
+// (A uniform-drift pair driftSpeed/driftDirection was added and REMOVED on
+// 2026-07-25: a fill strategy broadcast-stamps its template into EVERY domain,
+// so it yields an UNBOUNDED MEDIUM whose only boundary is the PINNED frozen
+// skin — bulk motion always shears against it. A moving bonded solid needs a
+// genuinely bounded body (spawn + thermostat condensation), not a drift knob.)
+STRUCT( BondLatticeFillStrategyParameters,
+    FIELD(int  , particleType)
+    FIELD(float, densityFactor)
+    FIELD(float, temperatureFactor)
+    FIELD(uint , seed)
+    FIELD(int  , latticeBonds)
+)

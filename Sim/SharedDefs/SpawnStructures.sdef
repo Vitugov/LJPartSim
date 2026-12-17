@@ -1,0 +1,31 @@
+STRUCT(SpawnMoleculeRequest,
+    FIELD(int   , moleculeTypeId)
+    FIELD(double, worldX)
+    FIELD(double, worldY)
+    FIELD(float , velocityX)
+    FIELD(float , velocityY)
+    FIELD(float , orientation)
+    FIELD(float , angularVelocity)
+)
+
+// status codes: see SpawnStatus in shared_structures.h (0 = OK-optimistic,
+// 1 = out of active bounds, 2 = invalid layer, 3 = invalid molecule type,
+// 4 = invalid bond list — the WHOLE call is rejected)
+STRUCT(SpawnResult,
+    FIELD(int, status)
+)
+
+// Solid authoring S2: one record per BOND between two molecules of the SAME
+// SpawnMolecules batch (indices into the `requests` array of that call; site
+// ordinals inside each molecule's type). ONE record per bond — the library
+// materializes both catalog halves itself (a mirrored pair would make the
+// x->y / y->x desync representable). Validation (whole-call reject on any
+// error): indices in range and distinct, sites valid, both types bondable,
+// sigma_AB^2 < r^2 <= 4*sigma_AB^2 (the survival window), <= BOND_PER_SITE_LIMIT
+// records per site, no duplicates (unordered pair identity).
+STRUCT(SpawnBondRequest,
+    FIELD(int, moleculeIndexA)
+    FIELD(int, siteOrdinalA)
+    FIELD(int, moleculeIndexB)
+    FIELD(int, siteOrdinalB)
+)

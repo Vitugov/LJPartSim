@@ -1,0 +1,6 @@
+# MSBuild response file — switches here are AUTO-APPLIED to every msbuild.exe
+# invocation at or below this directory (CLI builds; the VS IDE has its own
+# parallelism setting in Tools > Options > Projects and Solutions).
+
+# Parallel build across projects/CPU cores (same as passing /m on the command line).
+/maxCpuCount
