@@ -90,27 +90,37 @@ else {
 # 3. Commit the tree on top of the previous snapshot.
 $parent = (& git rev-parse --verify --quiet "$PublicRef^{commit}")
 if ($LASTEXITCODE -ne 0) { $parent = "" }
+$alreadyBuilt = $false
 if ($parent) {
     $parentTree = (Run-Git rev-parse "$parent^{tree}")
-    if ($parentTree -eq $tree) { Write-Host "export_public: snapshot is identical to the previous one - nothing to do"; exit 0 }
+    if ($parentTree -eq $tree) { $alreadyBuilt = $true }
 }
-if (-not $Message) { $Message = "Snapshot of $Tag" }
 
-$env:GIT_AUTHOR_NAME = $AuthorName; $env:GIT_AUTHOR_EMAIL = $AuthorEmail
-$env:GIT_COMMITTER_NAME = $AuthorName; $env:GIT_COMMITTER_EMAIL = $AuthorEmail
-try {
-    if ($parent) { $new = (Run-Git commit-tree $tree -p $parent -m $Message) }
-    else { $new = (Run-Git commit-tree $tree -m $Message) }
+if ($alreadyBuilt) {
+    # The snapshot of this tag exists already (built earlier, possibly not pushed yet).
+    $new = $parent
+    Write-Host "export_public: $PublicRef already holds this snapshot ($($new.Substring(0, 10))) - nothing to build"
+    if (-not $Push) { exit 0 }
 }
-finally {
-    Remove-Item Env:\GIT_AUTHOR_NAME, Env:\GIT_AUTHOR_EMAIL, Env:\GIT_COMMITTER_NAME, Env:\GIT_COMMITTER_EMAIL
-}
-Run-Git update-ref $PublicRef $new | Out-Null
+else {
+    if (-not $Message) { $Message = "Snapshot of $Tag" }
 
-Write-Host "export_public: $Tag ($($commit.Substring(0, 10))) -> $PublicRef = $($new.Substring(0, 10))"
-Write-Host ("  files in the snapshot : " + @($names).Count)
-Write-Host ("  tree                  : " + $tree)
-if ($parent) { Write-Host ("  changes               : " + ((Run-Git diff --shortstat $parent $new) -join "")) }
+    $env:GIT_AUTHOR_NAME = $AuthorName; $env:GIT_AUTHOR_EMAIL = $AuthorEmail
+    $env:GIT_COMMITTER_NAME = $AuthorName; $env:GIT_COMMITTER_EMAIL = $AuthorEmail
+    try {
+        if ($parent) { $new = (Run-Git commit-tree $tree -p $parent -m $Message) }
+        else { $new = (Run-Git commit-tree $tree -m $Message) }
+    }
+    finally {
+        Remove-Item Env:\GIT_AUTHOR_NAME, Env:\GIT_AUTHOR_EMAIL, Env:\GIT_COMMITTER_NAME, Env:\GIT_COMMITTER_EMAIL
+    }
+    Run-Git update-ref $PublicRef $new | Out-Null
+
+    Write-Host "export_public: $Tag ($($commit.Substring(0, 10))) -> $PublicRef = $($new.Substring(0, 10))"
+    Write-Host ("  files in the snapshot : " + @($names).Count)
+    Write-Host ("  tree                  : " + $tree)
+    if ($parent) { Write-Host ("  changes               : " + ((Run-Git diff --shortstat $parent $new) -join "")) }
+}
 
 # 4. Push, only when asked and only to the URL given here.
 if ($Push) {

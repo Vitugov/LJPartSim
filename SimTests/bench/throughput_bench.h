@@ -47,4 +47,7 @@ void RunNcuFullPipeline(const char* name, int type, int sitesPerMol, int targetS
 void RunNcuCollisionPipeline(const char* name, int type, int sitesPerMol, int targetSites);
 
 // Full-pipeline wall-clock timing (end-to-end ms/Update at RHO_FACTOR*hex-max).
-void RunFullUpdateTiming(const char* name, int type, int sitesPerMol, int targetSites);
+// timedUpdates / warmupUpdates <= 0 select the defaults (300 / 50); a run of 1000+
+// timed Updates is reported in ten chunks (steady-state check).
+void RunFullUpdateTiming(const char* name, int type, int sitesPerMol, int targetSites,
+                         int timedUpdates = 0, int warmupUpdates = 0);

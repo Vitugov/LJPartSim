@@ -126,9 +126,12 @@ int cmd_ncucollision(int, char**) {
 }
 
 int cmd_time(int argc, char** argv) {
-	const int type = (argc > 1) ? atoi(argv[1]) : 5;
-	if (type == 3) RunFullUpdateTiming("Water", 3, 1, 1000000);
-	else           RunFullUpdateTiming("Benzene", 5, 6, 1000000);
+	const int type   = (argc > 1) ? atoi(argv[1]) : 5;
+	const int timed  = (argc > 2) ? atoi(argv[2]) : 0;         // 0 = default (300)
+	const int sites  = (argc > 3) ? atoi(argv[3]) : 1000000;   // target LJ sites
+	const int warmup = (argc > 4) ? atoi(argv[4]) : 0;         // 0 = default (50)
+	if (type == 3) RunFullUpdateTiming("Water", 3, 1, sites, timed, warmup);
+	else           RunFullUpdateTiming("Benzene", 5, 6, sites, timed, warmup);
 	return 0;
 }
 
@@ -712,7 +715,7 @@ const Command COMMANDS[] = {
 	{ "ncucollision",  "",                                        "NCU scenario: ncufull + inert catalog (collision pass at full cost)", cmd_ncucollision },
 	{ "ncugather",     "",                                        "NCU scenario: snapshot gather kernels, both display modes",           cmd_ncugather },
 	{ "ncubond",       "[sites=500000] [updates=5] [mode=0] [bonds=1]", "NCU scenario: bonded lattice (bonds 1) | no bonds (0) | dimer bricks, double bonds (2)", cmd_ncubond },
-	{ "time",          "[type=5]",                                "end-to-end ms/Update wall-clock timing",                              cmd_time },
+	{ "time",          "[type=5] [timed=300] [sites=1000000] [warmup=50]", "end-to-end ms/Update wall-clock timing (timed >= 1000: ten chunks)", cmd_time },
 	{ "bench",         "<water|benzene> [density=1.0]",           "isolated kernel-bench driver (see docs/kernel_bench_spec.md)",        cmd_bench },
 };
 

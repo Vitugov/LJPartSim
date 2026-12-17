@@ -38,18 +38,28 @@ published as it is.
 
 ## Performance
 
-Measured on an NVIDIA GeForce RTX 4080 Laptop GPU, Release build, FP32, pure
-Lennard-Jones, 10 integration steps per update
-([docs/grid_size_benchmark.md](docs/grid_size_benchmark.md), July 2026):
+Measured on this code on an NVIDIA GeForce RTX 4080 Laptop GPU (Windows, Release build,
+FP32): pure Lennard-Jones at near-maximum density, static camera, no rendering. One update
+is 10 integration steps. Every row is a timed run of 40 seconds or more, with the GPU
+clock and board power logged throughout
+([docs/measurements/2026-12-17](docs/measurements/2026-12-17/README.md)).
 
-| Scene | LJ sites | ms per update | site-steps per second |
-|---|---:|---:|---:|
-| Benzene (6 sites per molecule), near-maximum density | 832 320 | 8.48 | 981 million |
-| Benzene, near-maximum density | 103 680 | 1.95 | 531 million |
+| Scene | Visible LJ sites | GPU during the run | ms per update | site-steps per second |
+|---|---:|---|---:|---:|
+| Water (1 site per molecule) | 811 440 | 1830 MHz, about 104 W | 6.08 | 1.33 billion |
+| Benzene (6 sites per molecule) | 762 960 | 1830 MHz, about 104 W | 6.44 | 1.18 billion |
+| Water | 811 440 | power-capped: about 1200 MHz, 55 W | 8.78 | 0.92 billion |
+| Benzene | 762 960 | power-capped: about 1200 MHz, 55 W | 9.65 | 0.79 billion |
+| Benzene, small scene | 95 040 | about 55 W, GPU not saturated | 1.57 | 0.61 billion |
 
-These numbers predate the bonds, energy-accounting, mechanics and zone work. Those paths
-are inactive in a pure Lennard-Jones run, but the benchmark has not been repeated on the
-published code, so treat the table as a measurement of the July 2026 state.
+A laptop does not hold its first seconds. In the quiet power profile used here the GPU
+runs at 1830 MHz for about 45 seconds and then the platform caps its power at about 55 W;
+both states are in the table, because a two-second benchmark would have shown only the
+first one. The site counts are the molecules visible in the camera window; the engine
+also integrates the domains just outside it, so the throughput figures are lower bounds.
+
+`tools\time_steady.ps1` repeats the measurement and writes the clock and power log next
+to the result.
 
 ## Repository layout
 

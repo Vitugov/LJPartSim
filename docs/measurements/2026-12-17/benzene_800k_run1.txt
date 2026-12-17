@@ -1,0 +1,12 @@
+Running on NVIDIA GeForce RTX 4080 Laptop GPU, CC 8.9
+SimTests BUILD: Dec  8 2026 20:15:41
+
+=== Full-Update Timing [Benzene] ===
+  filled molecules=127160 (~762960 LJ sites)  ms/Update=7.5049
+  warmup=200 timed=7000 Updates in 52.53 s;  site-steps/s=1016.6 M
+  ms/Update by chunk (700 Updates each): 6.444 6.419 6.433 6.459 6.457 6.455 7.430 9.700 9.620 9.631
+  chunk spread: min 6.419  max 9.700  (max/min - 1 = 51.1 %)
+ROW,Benzene,sites=762960,timed_updates=7000,seconds=52.535,ms_per_update=7.5049,Msite_steps_per_s=1016.6
+type = 5, densityFactor = 0.001000, temp = 0.000000
+type = 5, densityFactor = 0.950000, temp = 5.000000
+type = 5, densityFactor = 0.950000, temp = 5.000000

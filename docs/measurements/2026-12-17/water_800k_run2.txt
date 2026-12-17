@@ -1,0 +1,12 @@
+Running on NVIDIA GeForce RTX 4080 Laptop GPU, CC 8.9
+SimTests BUILD: Dec  8 2026 20:15:41
+
+=== Full-Update Timing [Water] ===
+  filled molecules=811440 (~811440 LJ sites)  ms/Update=8.7846
+  warmup=200 timed=7000 Updates in 61.49 s;  site-steps/s=923.7 M
+  ms/Update by chunk (700 Updates each): 8.755 8.763 8.781 8.788 8.784 8.793 8.787 8.803 8.791 8.803
+  chunk spread: min 8.755  max 8.803  (max/min - 1 = 0.5 %)
+ROW,Water,sites=811440,timed_updates=7000,seconds=61.492,ms_per_update=8.7846,Msite_steps_per_s=923.7
+type = 3, densityFactor = 0.001000, temp = 0.000000
+type = 3, densityFactor = 0.950000, temp = 5.000000
+type = 3, densityFactor = 0.950000, temp = 5.000000

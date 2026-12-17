@@ -676,7 +676,14 @@ void RunNcuCollisionPipeline(const char* name, int type, int sitesPerMol, int ta
 // calls (prep once per 10 integration steps + integration). This is the
 // end-to-end perf-safety number for the 0.22-vs-0.30 A/B. Locked-clock only.
 // ============================================================================
-void RunFullUpdateTiming(const char* name, int type, int sitesPerMol, int targetSites) {
+//
+// timedUpdates / warmupUpdates default to the short A/B form (300 / 50). A long
+// run (e.g. timed = 5000, about 45 s at ~9 ms/Update) is the steady-state form:
+// the timed loop is then reported in ten equal chunks, so a drift of ms/Update
+// over the run (thermal or power-limit throttling) is visible in the output.
+// ============================================================================
+void RunFullUpdateTiming(const char* name, int type, int sitesPerMol, int targetSites,
+                         int timedUpdates, int warmupUpdates) {
     std::cout << "\n=== Full-Update Timing [" << name << "] ===" << std::endl;
     if (!load_substances_file("substances.json")) { std::cerr << "  LoadSubstances failed\n"; return; }
     double rhoMax = -1.0;
@@ -695,18 +702,79 @@ void RunFullUpdateTiming(const char* name, int type, int sitesPerMol, int target
     const auto gen = createWorldGenSettings(up);
     SimPhysicsSettings phys{}; phys.gravity = 0.0f; SimVisualSettings vis{ 2.0f, 8192, 1 };
     SimSettings s{ phys, gen, { 0, 1, 8192 } };
+
+    // Count pass. A headless run has no snapshot machinery, so SimAPI_UpdateCamera
+    // returns 0 there. The same fill is built once with a snapshot-only render
+    // registration (gathers run, nothing is drawn) just to read the number of
+    // visible molecules; the timed pass below is headless and pays no gather.
+    int counted = 0;
+    {
+        if (!SimAPI_Initialize(s)) { std::cerr << "  Initialize failed (count pass)\n"; return; }
+        UnityRenderSettings render{};
+        if (SimAPI_RegisterUnityRender(render, vis)) {
+            SimAPI_UpdateCamera(0.0, 0.0, vw, vw);
+            for (int i = 0; i < 15; ++i) SimAPI_Update();
+            cudaDeviceSynchronize();
+            counted = SimAPI_UpdateCamera(0.0, 0.0, vw, vw);
+        }
+        else std::cerr << "  RegisterUnityRender failed (count pass) - the molecule count is unknown\n";
+        SimAPI_Shutdown();
+    }
+
     if (!SimAPI_Initialize(s)) { std::cerr << "  Initialize failed\n"; return; }
     int particles = SimAPI_UpdateCamera(0.0, 0.0, vw, vw);
+    if (particles <= 0) particles = counted;
     cudaDeviceSynchronize();
-    const int WARMUP = 50, TIMED = 300;
+    const int WARMUP = (warmupUpdates > 0) ? warmupUpdates : 50;
+    const int TIMED  = (timedUpdates  > 0) ? timedUpdates  : 300;
+    const int NARROW_PHASE_ITERATIONS = 10;   // integration steps per Update
     for (int i = 0; i < WARMUP; ++i) SimAPI_Update();
     cudaDeviceSynchronize();
+
+    // Timed loop in up to ten equal chunks; each chunk ends with a device sync,
+    // so its wall time is the time of the work it submitted.
+    const int CHUNKS = (TIMED >= 1000) ? 10 : 1;
+    const int perChunk = TIMED / CHUNKS;
+    const int timedTotal = perChunk * CHUNKS;
+    double chunkMs[10] = {};
     auto t0 = std::chrono::high_resolution_clock::now();
-    for (int i = 0; i < TIMED; ++i) SimAPI_Update();
-    cudaDeviceSynchronize();
+    for (int c = 0; c < CHUNKS; ++c) {
+        auto c0 = std::chrono::high_resolution_clock::now();
+        for (int i = 0; i < perChunk; ++i) SimAPI_Update();
+        cudaDeviceSynchronize();
+        auto c1 = std::chrono::high_resolution_clock::now();
+        chunkMs[c] = std::chrono::duration<double, std::milli>(c1 - c0).count() / perChunk;
+    }
     auto t1 = std::chrono::high_resolution_clock::now();
-    double ms = std::chrono::duration<double, std::milli>(t1 - t0).count() / TIMED;
-    std::cout << "  filled molecules=" << particles << " (~" << (particles * sitesPerMol)
+    cudaError_t err = cudaGetLastError();
+    if (err != cudaSuccess) {
+        std::cerr << "  CUDA error after the timed loop: " << cudaGetErrorString(err) << std::endl;
+        SimAPI_Shutdown();
+        return;
+    }
+    const double totalS = std::chrono::duration<double>(t1 - t0).count();
+    const double ms = totalS * 1000.0 / timedTotal;
+    const long long sites = (long long)particles * sitesPerMol;
+    const double siteStepsPerS = (double)sites * NARROW_PHASE_ITERATIONS * timedTotal / totalS;
+    std::cout << "  filled molecules=" << particles << " (~" << sites
               << " LJ sites)  ms/Update=" << std::fixed << std::setprecision(4) << ms << std::endl;
+    std::cout << "  warmup=" << WARMUP << " timed=" << timedTotal << " Updates in "
+              << std::setprecision(2) << totalS << " s;  site-steps/s="
+              << std::setprecision(1) << (siteStepsPerS / 1e6) << " M" << std::endl;
+    if (CHUNKS > 1) {
+        double lo = chunkMs[0], hi = chunkMs[0];
+        std::cout << "  ms/Update by chunk (" << perChunk << " Updates each):" << std::setprecision(3);
+        for (int c = 0; c < CHUNKS; ++c) {
+            std::cout << " " << chunkMs[c];
+            if (chunkMs[c] < lo) lo = chunkMs[c];
+            if (chunkMs[c] > hi) hi = chunkMs[c];
+        }
+        std::cout << std::endl << "  chunk spread: min " << lo << "  max " << hi
+                  << "  (max/min - 1 = " << std::setprecision(1) << ((hi / lo - 1.0) * 100.0) << " %)" << std::endl;
+    }
+    std::cout << "ROW," << name << ",sites=" << sites << ",timed_updates=" << timedTotal
+              << std::setprecision(3) << ",seconds=" << totalS
+              << std::setprecision(4) << ",ms_per_update=" << ms
+              << std::setprecision(1) << ",Msite_steps_per_s=" << (siteStepsPerS / 1e6) << std::endl;
     SimAPI_Shutdown();
 }
