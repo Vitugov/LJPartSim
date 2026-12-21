@@ -116,6 +116,7 @@
     <CudaCompile Include="scenarios\tracked_table_test.cu" />
     <CudaCompile Include="scenarios\bondstorage_test.cu" />
     <CudaCompile Include="scenarios\bondseam_test.cu" />
+    <CudaCompile Include="scenarios\starsystem_test.cu" />
     <CudaCompile Include="scenarios\bondrupture_test.cu" />
     <CudaCompile Include="scenarios\bondphys_test.cu" />
     <CudaCompile Include="scenarios\demo_test.cu" />
@@ -184,6 +185,7 @@
     <ClInclude Include="scenarios\tracked_table_test.h" />
     <ClInclude Include="scenarios\bondstorage_test.h" />
     <ClInclude Include="scenarios\bondseam_test.h" />
+    <ClInclude Include="scenarios\starsystem_test.h" />
     <ClInclude Include="scenarios\bondrupture_test.h" />
     <ClInclude Include="scenarios\bondphys_test.h" />
     <ClInclude Include="scenarios\demo_test.h" />

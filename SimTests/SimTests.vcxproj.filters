@@ -45,6 +45,9 @@
     <CudaCompile Include="scenarios\bondstorage_test.cu">
       <Filter>scenarios</Filter>
     </CudaCompile>
+    <CudaCompile Include="scenarios\starsystem_test.cu">
+      <Filter>scenarios</Filter>
+    </CudaCompile>
     <CudaCompile Include="scenarios\bondseam_test.cu">
       <Filter>scenarios</Filter>
     </CudaCompile>
@@ -226,6 +229,9 @@
       <Filter>scenarios</Filter>
     </ClInclude>
     <ClInclude Include="scenarios\bondstorage_test.h">
+      <Filter>scenarios</Filter>
+    </ClInclude>
+    <ClInclude Include="scenarios\starsystem_test.h">
       <Filter>scenarios</Filter>
     </ClInclude>
     <ClInclude Include="scenarios\bondseam_test.h">

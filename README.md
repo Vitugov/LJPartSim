@@ -11,6 +11,13 @@ The engine was written as the simulation core of a game about machines made of r
 matter. The game itself has moved to a different, field-based engine; this code is
 published as it is.
 
+![A rotating cloud of particles breaks into clumps that merge into one body](docs/media/gas_cloud.gif)
+
+*A rotating cloud of 10 000 particles of one substance with self-gravity switched on.
+Nothing is placed by hand: the cloud breaks into clumps and the clumps merge. This is the
+"Gas cloud" scene of the ParticleCraft client, 400 000 integration steps. It is 2D
+molecular dynamics, not astrophysics.*
+
 ## What it does
 
 - **Lennard-Jones forces with Verlet-style pair lists** — a rare preparation phase builds
@@ -101,7 +108,8 @@ SimTests.exe smoke      # the smoke set: save / load, determinism, bonds, mechan
 ```
 
 Every scenario under `SimTests/scenarios` is a command of `SimTests.exe` (`determinism`,
-`bondformation`, `energymeter`, `gears`, `steam`, `zones`, `demo`, ...).
+`bondformation`, `energymeter`, `gears`, `steam`, `zones`, `demo`, ...). `starsystem` is
+the headless stand of the self-gravity scenes shown above; it is not a pass / fail test.
 
 ## Using the engine from Unity
 

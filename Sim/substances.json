@@ -1069,6 +1069,17 @@
       "sites": [
         { "atom": "LidCore", "x": 0.0, "y": 0.0 }
       ]
+    },
+    {
+      "name": "Stardust",
+      "momentOfInertia": 0.0,
+      "bondable": false,
+      "c": 100.0,
+      "color": "F2C14E",
+      "size": 3.166,
+      "sites": [
+        { "atom": "Water", "x": 0.0, "y": 0.0 }
+      ]
     }
   ]
 }

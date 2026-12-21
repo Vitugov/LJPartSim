@@ -55,9 +55,14 @@ namespace particle_craft::core::config::validation {
 	// Validated on the FLOAT value BEFORE the fp16 quantization of the GPU
 	// lookup (rounding to half is de-minimis — no representability rule).
 	// The low floor serves the speed-normalization doctrine's low-c working
-	// gas; beyond 100 the buffer dwarfs kinetics and exchange stalls.
+	// gas; beyond 100 the buffer dwarfs kinetics: it takes heat as fast as at
+	// 100 (the per-event step does not depend on c) but hands it back c times
+	// slower — a nearly one-way heat sink. The ceiling was 100 until
+	// 2026-12-18; raised to 2000 for the star-system scene, where the sink is
+	// the point (fp16 holds integers exactly up to 2048). Uncalibrated above
+	// 100: betascan measured the buffer share only for c <= 6.
 	static constexpr float HEAT_CAPACITY_MIN = 0.01f;
-	static constexpr float HEAT_CAPACITY_MAX = 100.0f;
+	static constexpr float HEAT_CAPACITY_MAX = 2000.0f;
 	static_assert(HEAT_CAPACITY_MIN > 0.0f && HEAT_CAPACITY_MIN < HEAT_CAPACITY_MAX,
 		"heat capacity bounds must form a positive window");
 }

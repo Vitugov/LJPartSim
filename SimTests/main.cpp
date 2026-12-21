@@ -76,6 +76,7 @@
 #include "scenarios/bondbody_test.h"
 #include "scenarios/bonddrift_test.h"
 #include "scenarios/bondseam_test.h"
+#include "scenarios/starsystem_test.h"
 #include "bench/kernel_bench.h"
 #include "bench/throughput_bench.h"
 
@@ -193,6 +194,7 @@ int cmd_tracked(int, char**) { return RunTrackedTableSmoke(); }
 int cmd_bondstorage(int, char**) { return RunBondStorage(); }
 
 int cmd_bondseam(int, char**) { return RunBondSeam(); }
+int cmd_starsystem(int argc, char** argv) { return RunStarSystem(argc, argv); }
 
 int cmd_bondrupture(int, char**) { return RunBondRupture(); }
 
@@ -663,6 +665,7 @@ const Command COMMANDS[] = {
 	{ "vrambudget",    "",                                        "VRAM budget gates (capacity from the budget; init / graphics refusal; ledger vs estimate under pans)", cmd_vrambudget },
 	{ "tracked",       "",                                        "tracked-table tripwire (addressing/migration, loss, dormancy)",       cmd_tracked },
 	{ "bondstorage",   "",                                        "bond storage lifecycle (drift/migration/paging/save-load/determinism)", cmd_bondstorage },
+	{ "starsystem",    "key=value ...",                           "star-system stand: two clouds of one substance under self-gravity; dumps for tools/starsystem_view.py", cmd_starsystem },
 	{ "bondseam",      "",                                        "bond across a domain seam with ONE side away (sleep byte-untouched; exact return; camera shift + pinned/evicted-to-disk, both directions)", cmd_bondseam },
 	{ "bondrupture",   "",                                        "bond rupture gate (exact canonical-frame survivor set + mirror + determinism)", cmd_bondrupture },
 	{ "bondformation", "",                                        "bond formation gate (cooling condensation, window/liq checks, reheat cycle)", cmd_bondformation },

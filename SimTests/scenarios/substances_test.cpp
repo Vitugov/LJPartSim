@@ -275,7 +275,7 @@ void run_v3_matrix() {
 	expect_error("HEAT_CAPACITY_RANGE (high)",
 		R"({"version":5,
 		    "atoms":[{"name":"A","mass":10.0,"sigma":3.0,"epsilon":50.0,"color":"FFFFFF","size":3.0}],
-		    "molecules":[{"name":"M","bondable":false,"c":101.0,"color":"FFFFFF","size":3.0,"sites":[{"atom":"A","x":0.0,"y":0.0}]}]})",
+		    "molecules":[{"name":"M","bondable":false,"c":2001.0,"color":"FFFFFF","size":3.0,"sites":[{"atom":"A","x":0.0,"y":0.0}]}]})",
 		"HEAT_CAPACITY_RANGE");
 
 	expect_error("MELT_WINDOW_MISSING",

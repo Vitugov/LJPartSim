@@ -466,6 +466,44 @@ Sim-internal includes are project-root-relative (`"core/configs/lj_config.h"`,
   Note: `bondstorage` section D does NOT reach the disk (its return reclaims the
   just-evicted pages); it gates leaving the active set, not a disk restore.
   IN SMOKE_SET (owner 2026-12-17; full run ~3 s)
+- **`starsystem key=value …`** — stand for the "birth of a star system" scene (added
+  2026-12-18; NOT a pass/fail test, not in the smoke set). ONE substance (Water, heat
+  capacity overridden by `c=`) under F11 self-gravity (p = 2), energy buffers ON as the only
+  heat sink — no thermostat. Layout "core + lanes": a central disk cloud (`core`, `cpitch`)
+  collapses into the star; rectangular streams at the distances listed in `lanes`
+  (alternating sides, counter-moving, `vf` × circular speed) contract into bodies in orbit.
+  G comes from `vref` / `rref` (circular speed around the total mass). Writes LMOL dumps to
+  `test_out/<out>_NNN.bin`; `tools/starsystem_view.py <prefix> all --track` lists the bodies
+  per dump, `--sheet out.png` renders frames. The argument table is at the top of
+  `SimTests/scenarios/starsystem_test.cu`. What the runs of 2026-12-18 showed (10 000
+  molecules): without buffers the gas ends 3–6 ε hot and nothing condenses; `c = 100` at
+  `vref = 3` freezes everything into rigid lumps that stick; `vref = 6` with `c = 25…50`
+  gives a round fluid star and solid-to-melting planets; planets heavier than ~2 % of the
+  star on orbits closer than ~2.4× apart scatter each other (Hill spacing); a stream that
+  starts closer than ~1.35 core radii is thrown onto an eccentric orbit by the collapse.
+  Reference run (`A3`): `starsystem energy=1 vref=6 pitch=3 aspect=3 vf=0.95 c=50
+  cpitch=2.0 core=0.96 zone=38 lanes=460,1060 updates=400000` — star 95.2 % (T 33–34) +
+  two planets of 187–196 molecules for the whole run, the inner between 328 and 475 A
+  (star radius ~173 A), the outer between 981 and 1080 A; L/L0 = 1.003; ~7 min at
+  1.4–1.8 ms per update. Lengths scale as sqrt(n) (`rref`, `lanes`, `zone`); at 100 000
+  one update costs ~15 ms, at 300 000 ~45 ms (power-capped laptop GPU, two runs sharing
+  it). The client scene is `StarSystemDemo` in ParticleCraft (molecule `Stardust` of the
+  shared catalog, `c = 100` since the second pass).
+  Second pass, same day — NOTHING pre-placed: the default layout (`core=0 shape=rect`) with
+  two uniform streams at `v=21.3` (1/3 of the velocity limit), runs `s2_*`. The integrator
+  clamps speed at the limit (energy is lost there); 0–5 % of the molecules touch it for a
+  moment at the collapse. Findings at 10 000 molecules, `c=100`, `sep=2`:
+  `aspect=1 pitch=5.4..5.6 b=0.4` — the overlapping 80 % stop each other and fall into the
+  star (80–90 %, T ≈ 400, i.e. ~18× the melting point, held by gravity), the free edges
+  curl into 2–5 bodies of 2–8 %; `vref` 22–25 throws them to the zone wall, 26–26.4 keeps
+  them longer (one usually returns and is swallowed), 28 and above gives one ball; the
+  outcome changes with `seed`. `aspect=0.33 pitch=3 b=0.3 vref=20..24` — a star (90–95 %)
+  with two arms of hot gas (local T ≈ 300) that fall back, no bodies. `b=1` — 42 % + two
+  bodies of 25–29 %; `b=2` — two equal balls. Shocked gas never condenses (the buffers take
+  at most c/(3+c) = 97 % of the heat); bodies come only from stream edges that were not
+  shocked. The same short streams at `v=7.1 vref=7.33` stick into one ball (98.8 %, T 40).
+  A whole-zone thermostat (`cool=0.0003..0.001 tcool=0.5`) gave no bodies either and cost
+  angular momentum (L/L0 = 0.84 and 0.50 after 30 000 updates).
 - **`bondreact`** — bonds × reactions gates (A: init — formerly В7; B: IN-PLACE RUSTING —
   tag set/graph/body positions unchanged across mutations, types converted; C: products
   tagged + EXACT liq anchor on an isolated micro-pair (liq == f(e) bit-for-bit,
