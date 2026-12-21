@@ -784,7 +784,7 @@ static bool parse_furnace_kv(const char* arg, FurnaceParams& fp)
 //     with a ledge inside each tank;
 //   * heat exchangers = two mirrored «HeatPlate» pieces: a 3-row web (firebox
 //     roof = tank floor) + the nailed flue wall + a ledge;
-//   * lids = «Lid»: a LIGHT atom (mass 4) on the same lattice, two rows, NOT
+//   * lids = «Lid»: an atom of mass 40 (4 until 2026-12-21) on the same lattice, two rows, NOT
 //     nailed — each lid lies on the two ledges of its tank and seals it; steam
 //     pressure above the lid's weight lifts it, the steam leaves through the
 //     side slots into the attic (a sink) and the lid drops back;
@@ -798,8 +798,13 @@ static bool parse_furnace_kv(const char* arg, FurnaceParams& fp)
 // global conduction knob) and the per-substance heat capacities c.
 // Run from the repo root (reads Sim/substances.json).
 //   demo boiler <outdir> [key=value ...] [export=<StreamingAssets dir>]
-//     export: builds the scene, writes blueprints/boiler.json +
-//     reactions/boiler.json under the directory and exits (no run).
+//     export: builds the scene, writes blueprints/<name>.json (name=, default
+//     boiler) + reactions/boiler.json under the directory and exits (no run).
+//   Body variants (2026-12-21): fire=<rows> the firebox height (16; the blower
+//     strips keep their size and stay at the floor), fluecap=0 no roof over the
+//     flue, fluesink=0 no sink in the flue, atticsink=0 no sinks above the tanks,
+//     vent=<columns> a roof opening above each tank, waterh=<height of the water
+//     block>, up=<rows of domains simulated above>. lids=0 drops the lids AND their ledges.
 // ---------------------------------------------------------------------------
 struct BoilerParams {
 	int    every   = 100;    // frame cadence
@@ -839,6 +844,19 @@ struct BoilerParams {
 	int    lids    = 1;
 	int    weld    = 0;      // 1 = weld every nail to its pocket (BondZone). OFF: with eps_B 500000 the booked
 	                         // formation heat is a bomb (the housing read T 39 000 and boiled the water by itself)
+	// Variants of the body (2026-12-21, the owner's staging for a video). The defaults are the scene as it was.
+	int    fire    = 16;     // firebox height in lattice rows; everything above it moves up with it. The blower
+	                         // strips keep the height of the 16-row firebox and stay at the floor
+	int    fluecap = 1;      // 0 = no roof over the flue: it opens to the outside
+	int    fluesink = 1;     // 0 = no sink zone in the upper part of the flue
+	int    atticsink = 1;    // 0 = no sink zones in the attics above the tanks
+	double waterh  = 22.0;   // height of the water block in each tank, world units (22 = 8 rows, 100 molecules
+	                         // a tank; 47 = 16 rows)
+	int    vent    = 0;      // > 0: an opening in the roof above each tank, that many lattice columns wide
+	                         // (a tank is 17 columns), centred on the tank: the steam leaves to the outside
+	int    up      = 0;      // extra rows of domains simulated above the body (a taller body gets the rows it
+	                         // needs by itself)
+	std::string name = "boiler";   // export: blueprints/<name>.json (the reactions file stays reactions/boiler.json)
 };
 
 struct BMol { double x, y; float vx, vy; int t; uint32_t e; };
@@ -859,7 +877,8 @@ constexpr double B_MFUEL  = 2.0;    // mass of the fuel AND of the oxidizer mole
 namespace boiler {
 const double AW = 1.1224620483093730 * 2.988038;   // P23 row pitch 3.354
 const double CW = AW * 0.86602540378443865;        // column pitch 2.9047
-const int    KMAX = 70, JMAX = 60;                 // housing box in columns / rows (KMAX even: mirror keeps parity)
+const int    KMAX = 70, JBASE = 60;                // housing box in columns / rows (KMAX even: mirror keeps parity)
+static int   JMAX = JBASE;                         // rows of this run: JBASE plus the extra firebox rows
 const double BX0 = 75.0 - 0.5 * KMAX * CW;
 // The body STANDS ON THE GROUND: row 0 is born 0.1 above the frozen skin's inner edge
 // (y = -37.5 for a zone anchored at domain -1); its first sag under gravity dips the
@@ -960,7 +979,10 @@ int scene_boiler(const fs::path& outdir, const BoilerParams& bp, const std::stri
 	          << ", jet " << bp.jet << ", gravity " << bp.gravity << " (ramp " << bp.gramp << "), beta " << bp.beta
 	          << ", mix " << bp.mix << ", ground " << bp.ground << ")\n";
 	const bool exporting = !export_dir.empty();
-	BY0 = bp.ground ? -37.5 + 0.1 : 75.0 - 0.5 * (JMAX + 0.5) * AW;
+	const int E = std::max(-8, bp.fire - 16);          // extra firebox rows: every row index above the firebox moves by E
+	JMAX = JBASE + E;
+	// portable: the body's bottom stays where the 60-row body had it (centred on the 4-domain zone); a taller body grows upward
+	BY0 = bp.ground ? -37.5 + 0.1 : 75.0 - 0.5 * (JBASE + 0.5) * AW;
 	const std::string catalog = build_catalog();
 	if (catalog.empty()) { std::cerr << "  Sim/substances.json not readable (run from the repo root)\n"; return 1; }
 	const std::vector<std::string> names = bp_export::molecule_names(catalog);
@@ -997,7 +1019,27 @@ int scene_boiler(const fs::path& outdir, const BoilerParams& bp, const std::stri
 	const auto gen = createWorldGenSettings(EmptyStrategyParameters{});
 	SimSettings s{ phys, gen, { 0, /*simulateTwoLayers*/1, 256 } };
 	if (!SimAPI_Initialize(s)) { print_api_error("Initialize"); return 1; }
-	if (!activate_zone_no_tick(-1, 4, 16)) { std::cerr << "  zone never came up\n"; SimAPI_Shutdown(); return 1; }
+	{
+		// rows of domains the body needs (10 units clear of the frozen skin, as the 60-row body has in 4 rows), plus `up`
+		const double body_top = BY0 + (JMAX + 0.5) * AW;
+		const int rows = std::max(4, static_cast<int>(std::ceil((body_top + 10.0 + 112.5) / 75.0))) + std::max(0, bp.up);
+		bool zone_ok;
+		if (rows == 4) zone_ok = activate_zone_no_tick(-1, 4, 16);
+		else {
+			zone_ok = SimAPI_SetDomainsConstantActive(-75.0 + 0.5, -75.0 + 0.5, 225.0 - 0.5, (rows - 1) * 75.0 - 0.5) == 4 * rows;
+			for (int i = 0; zone_ok && i < 200; ++i) {
+				std::this_thread::sleep_for(std::chrono::milliseconds(25));
+				LmolDump d;
+				const std::string poll = (outdir / "zone_poll.bin").string();
+				std::error_code ecz; fs::create_directories(outdir, ecz);
+				if (SimAPI_DebugDumpMolecules(poll.c_str(), 0) == 1 && load_lmol_dump(poll.c_str(), d)
+					&& static_cast<int>(d.domains.size()) >= 4 * rows) break;
+				if (i == 199) zone_ok = false;
+			}
+			std::printf("  zone: 4 x %d domains (body top %.1f, %d extra row(s) above)\n", rows, body_top, std::max(0, bp.up));
+		}
+		if (!zone_ok) { std::cerr << "  zone never came up\n"; SimAPI_Shutdown(); return 1; }
+	}
 
 	std::error_code ec;
 	const fs::path run = outdir / "run";
@@ -1009,21 +1051,25 @@ int scene_boiler(const fs::path& outdir, const BoilerParams& bp, const std::stri
 	// ---- solids -----------------------------------------------------------
 	// columns: frame 0..6 | left tank 7..23 | flue wall 24..30 | flue 31..39 | flue wall 40..46 | right tank 47..63 | frame 64..70
 	// rows:    floor 0..6 | firebox 7..22 | web 23..25 | tank 26.. | ledges 41..43 | lid 44.. | attic | roof 54..60
-	const int JL0 = 41, JL1 = 43, JLID = 44;
+	const int JL0 = 41 + E, JL1 = 43 + E, JLID = 44 + E;
 	std::vector<int> nail_ids;
 	std::vector<std::pair<double, double>> nail_xy;
+	// the roof opening above the left tank (columns 7..23, centre 15); the right one is its mirror
+	const int vent_k0 = 15 - (bp.vent - 1) / 2, vent_k1 = 15 + bp.vent / 2;
+	auto in_vent = [&](int k) { return bp.vent > 0 && k >= vent_k0 && k <= vent_k1; };
 	{
 		std::vector<Node> housing;
 		for (int k = 0; k <= KMAX; ++k) for (int j = 0; j <= JMAX; ++j)
-			if (k <= 6 || k >= KMAX - 6 || j <= 6 || j >= JMAX - 6) housing.push_back({ k, j });
+			if (k <= 6 || k >= KMAX - 6 || j <= 6
+				|| (j >= JMAX - 6 && (bp.fluecap || k < 31 || k > 39) && !in_vent(k) && !in_vent(KMAX - k))) housing.push_back({ k, j });
 		if (bp.lids) { box(housing, 7, 11, JL0, JL1); box(housing, KMAX - 11, KMAX - 7, JL0, JL1); }
 		// ONE bonded body of two materials: the frame and its ledges are Firebrick, the
 		// webs, the flue walls and their ledges are HeatPlate (same atom — autoBonds
 		// joins them); nothing hangs on nails alone, the lids' four ledges cannot move
 		// against each other.
 		std::vector<Node> plate;
-		box(plate, 7, 23, 23, 25, T_PLATE);              // web: firebox roof = tank floor
-		box(plate, 24, 30, 21, JMAX - 7, T_PLATE);       // flue wall, up to the roof
+		box(plate, 7, 23, 23 + E, 25 + E, T_PLATE);      // web: firebox roof = tank floor
+		box(plate, 24, 30, 21 + E, JMAX - 7, T_PLATE);   // flue wall, up to the roof
 		if (bp.lids) box(plate, 19, 23, JL0, JL1, T_PLATE);   // ledge
 		const std::vector<Node> plate_r = mirrored(plate);
 		housing.insert(housing.end(), plate.begin(), plate.end());
@@ -1031,13 +1077,18 @@ int scene_boiler(const fs::path& outdir, const BoilerParams& bp, const std::stri
 		// ground=1: six nails, the frozen skin under the floor is the foundation.
 		// ground=0: nothing to stand on — twenty nails (frame sides / floor / roof
 		// and the two flue walls), so the body neither sags nor rattles in its pockets.
-		std::vector<Node> hn = { {3, 15}, {3, 48}, {KMAX - 3, 15}, {KMAX - 3, 48},
+		std::vector<Node> hn = { {3, 15}, {3, 48 + E}, {KMAX - 3, 15}, {KMAX - 3, 48 + E},
 		                         {20, JMAX - 3}, {50, JMAX - 3} };
 		if (!bp.ground) {
 			hn.clear();
-			for (int j : { 10, 25, 40, 54 }) { hn.push_back({ 3, j }); hn.push_back({ KMAX - 3, j }); }
-			for (int k : { 14, 28, 42, 56 }) { hn.push_back({ k, 3 }); hn.push_back({ k, JMAX - 3 }); }
-			for (int j : { 32, 46 }) { hn.push_back({ 27, j }); hn.push_back({ KMAX - 27, j }); }
+			for (int j : { 10, 25 + E, 40 + E, 54 + E }) { hn.push_back({ 3, j }); hn.push_back({ KMAX - 3, j }); }
+			// a taller firebox: its side walls get nails of their own, 15 rows apart as the rest
+			for (int j = 25; j <= 25 + E - 8; j += 15) { hn.push_back({ 3, j }); hn.push_back({ KMAX - 3, j }); }
+			// with a vent the roof nail above each tank moves to the strip left between the vent and the frame
+			const int kr = bp.vent > 0 ? 9 : 14;
+			for (int k : { 14, 28, 42, 56 }) hn.push_back({ k, 3 });
+			for (int k : { kr, 28, 42, KMAX - kr }) hn.push_back({ k, JMAX - 3 });
+			for (int j : { 32 + E, 46 + E }) { hn.push_back({ 27, j }); hn.push_back({ KMAX - 27, j }); }
 		}
 		if (!spawn_piece("body", housing, hn, T_BRICK, T_NAIL, nail_ids, &nail_xy)) { SimAPI_Shutdown(); return 1; }
 		if (bp.lids) {
@@ -1051,13 +1102,14 @@ int scene_boiler(const fs::path& outdir, const BoilerParams& bp, const std::stri
 	const double cx = nx(KMAX / 2);
 	const double fire_x0 = nx(6) + 3.5;                                    // firebox free left edge
 	const double floor_y = ny(0, 6) + 0.5 * AW;                            // floor top face
-	const double web_y0 = ny(0, 23), web_y1 = ny(0, 25) + 0.5 * AW;        // plate web
+	const double web_y0 = ny(0, 23 + E), web_y1 = ny(0, 25 + E) + 0.5 * AW;   // plate web
 	const double roof_y = ny(0, JMAX - 6);
 	auto mirror = [&](const FRect& r) { return FRect{ 2.0 * cx - r.x2, r.y1, 2.0 * cx - r.x1, r.y2 }; };
-	const FRect coal_r{ fire_x0 + 26.5 - bp.zw, floor_y + 4.0, fire_x0 + 26.5, web_y0 - 4.0 };   // blower strip, left niche mouth
+	// blower strip, left niche mouth: the height of the 16-row firebox, standing on the floor
+	const FRect coal_r{ fire_x0 + 26.5 - bp.zw, floor_y + 4.0, fire_x0 + 26.5, ny(0, 23) - 4.0 };
 	const FRect oxy_r = mirror(coal_r);                                                    // right niche
 	const FRect flue_sink{ nx(30) + 3.6, web_y1 + 28.0, nx(40) - 3.6, roof_y - 4.0 };
-	const FRect tankL{ nx(6) + 4.0, web_y1 + 4.0, nx(24) - 4.0, web_y1 + 26.0 };
+	const FRect tankL{ nx(6) + 4.0, web_y1 + 4.0, nx(24) - 4.0, web_y1 + 4.0 + bp.waterh };
 	const FRect tankR = mirror(tankL);
 	const FRect atticL{ nx(6) + 4.0, ny(0, JLID + bp.lidrows + 4), nx(24) - 4.0, roof_y - 4.0 };
 	const FRect atticR = mirror(atticL);
@@ -1099,8 +1151,8 @@ int scene_boiler(const fs::path& outdir, const BoilerParams& bp, const std::stri
 		lay << "name,x1,y1,x2,y2\n";
 		auto row = [&](const char* n, const FRect& r) { lay << n << ',' << r.x1 << ',' << r.y1 << ',' << r.x2 << ',' << r.y2 << '\n'; };
 		row("frame", FRect{ nx(0) - 4.0, ny(0, 0) - 4.0, nx(KMAX) + 4.0, ny(0, JMAX) + 6.0 });
-		row("coal", coal_r); row("oxygen", oxy_r); row("sink", flue_sink);
-		if (bp.lids) { row("sink", atticL); row("sink", atticR); }
+		row("coal", coal_r); row("oxygen", oxy_r); if (bp.fluesink) row("sink", flue_sink);
+		if (bp.lids && bp.atticsink) { row("sink", atticL); row("sink", atticR); }
 		std::ofstream ty((outdir / "types.csv").string());
 		ty << "name,id,c\n";
 		ty << "coal," << T_COAL << ",1\noxygen," << T_OXY << ",1\nexhaust," << T_EXH << ",1\nwater," << T_WATER << ",10\n";
@@ -1123,16 +1175,18 @@ int scene_boiler(const fs::path& outdir, const BoilerParams& bp, const std::stri
 	const int feed_l = bp.mix ? add_feed(coal_r, 0.5 * bp.ncoal, 0.5 * bp.noxy, +1.0f) : add_feed(coal_r, bp.ncoal, 0.0, +1.0f);
 	const int feed_r = bp.mix ? add_feed(oxy_r, 0.5 * bp.ncoal, 0.5 * bp.noxy, -1.0f) : add_feed(oxy_r, 0.0, bp.noxy, -1.0f);
 	if (feed_l <= 0 || feed_r <= 0) { print_api_error("AddFeedZone"); SimAPI_Shutdown(); return 1; }
-	const int sink_flue = bp_export::add_sink_zone(flue_sink.x1, flue_sink.y1, flue_sink.x2, flue_sink.y2, 0, nullptr, 0, bp.ctl, true);
+	const int sink_flue = bp.fluesink
+		? bp_export::add_sink_zone(flue_sink.x1, flue_sink.y1, flue_sink.x2, flue_sink.y2, 0, nullptr, 0, bp.ctl, true) : 0;
 	int sink_al = 0, sink_ar = 0;
-	if (bp.lids) {
+	const bool attic_sinks = bp.lids && bp.atticsink;
+	if (attic_sinks) {
 		sink_al = bp_export::add_sink_zone(atticL.x1, atticL.y1, atticL.x2, atticL.y2, 0, nullptr, 0, bp.ctl, true);
 		sink_ar = bp_export::add_sink_zone(atticR.x1, atticR.y1, atticR.x2, atticR.y2, 0, nullptr, 0, bp.ctl, true);
 	}
-	if (sink_flue <= 0 || (bp.lids && (sink_al <= 0 || sink_ar <= 0))) { print_api_error("AddSinkZone"); SimAPI_Shutdown(); return 1; }
+	if ((bp.fluesink && sink_flue <= 0) || (attic_sinks && (sink_al <= 0 || sink_ar <= 0))) { print_api_error("AddSinkZone"); SimAPI_Shutdown(); return 1; }
 	std::printf("  engine zones: 2 feed (strip density coal %.4f oxy %.4f per unit^2, T_buf %.2f) + %d sink, period %d\n",
 		(bp.mix ? 0.5 * bp.ncoal : bp.ncoal) / strip_area, (bp.mix ? 0.5 * bp.noxy : bp.noxy) / strip_area, tbuf,
-		bp.lids ? 3 : 1, bp.ctl);
+		(attic_sinks ? 2 : 0) + (bp.fluesink ? 1 : 0), bp.ctl);
 
 	if (exporting) {
 		// The blueprint: every recorded batch / body / zone at its birth pose, the
@@ -1147,11 +1201,11 @@ int scene_boiler(const fs::path& outdir, const BoilerParams& bp, const std::stri
 		world.gravity = bp.gravity; world.exchange_beta = bp.beta; world.reactions_file = "boiler.json";
 		world.gravity_ramp = bp.gramp;
 		const bool ok = bp_export::ensure_dir(export_dir + "/blueprints") && bp_export::ensure_dir(export_dir + "/reactions")
-			&& bp_export::write_document(export_dir + "/blueprints/boiler.json", rec, names, "substances.json", &world,
+			&& bp_export::write_document(export_dir + "/blueprints/" + bp.name + ".json", rec, names, "substances.json", &world,
 				bp_export::Selection::whole({}))
 			&& bp_export::write_text(export_dir + "/reactions/boiler.json", rules);
-		std::printf("  export: %d bonds resolved -> %s/blueprints/boiler.json + reactions/boiler.json (%s)\n",
-			bonds, export_dir.c_str(), ok ? "written" : "FAILED");
+		std::printf("  export: %d bonds resolved -> %s/blueprints/%s.json + reactions/boiler.json (%s)\n",
+			bonds, export_dir.c_str(), bp.name.c_str(), ok ? "written" : "FAILED");
 		SimAPI_Shutdown();
 		return ok ? 0 : 1;
 	}
@@ -1311,6 +1365,14 @@ static bool parse_boiler_kv(const char* arg, BoilerParams& bp)
 	else if (key == "water")   bp.water   = std::atoi(v) != 0;
 	else if (key == "lids")    bp.lids    = std::atoi(v) != 0;
 	else if (key == "weld")    bp.weld    = std::atoi(v) != 0;
+	else if (key == "fire")    bp.fire    = std::clamp(std::atoi(v), 8, 80);
+	else if (key == "fluecap") bp.fluecap = std::atoi(v) != 0;
+	else if (key == "fluesink") bp.fluesink = std::atoi(v) != 0;
+	else if (key == "atticsink") bp.atticsink = std::atoi(v) != 0;
+	else if (key == "waterh")  bp.waterh  = std::clamp(std::atof(v), 3.0, 80.0);
+	else if (key == "vent")    bp.vent    = std::clamp(std::atoi(v), 0, 9);
+	else if (key == "up")      bp.up      = std::clamp(std::atoi(v), 0, 8);
+	else if (key == "name")    bp.name    = v;
 	else return false;
 	return true;
 }

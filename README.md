@@ -18,6 +18,14 @@ Nothing is placed by hand: the cloud breaks into clumps and the clumps merge. Th
 "Gas cloud" scene of the ParticleCraft client, 400 000 integration steps. It is 2D
 molecular dynamics, not astrophysics.*
 
+![A furnace of bonded particles burns fuel and boils the water in two tanks above it](docs/media/boiler.gif)
+
+*A boiler built of particles: the housing is about 2 100 bonded molecules, fuel comes in
+from the left and oxidizer from the right, a spark in the middle starts the reaction
+fuel + oxidizer → exhaust, the heat passes through the walls into 400 molecules of water
+and the steam leaves through the openings in the roof. The "Boiler" scene of the
+ParticleCraft client; 290 000 integration steps in ten seconds.*
+
 ## What it does
 
 - **Lennard-Jones forces with Verlet-style pair lists** — a rare preparation phase builds
@@ -110,6 +118,9 @@ SimTests.exe smoke      # the smoke set: save / load, determinism, bonds, mechan
 Every scenario under `SimTests/scenarios` is a command of `SimTests.exe` (`determinism`,
 `bondformation`, `energymeter`, `gears`, `steam`, `zones`, `demo`, ...). `starsystem` is
 the headless stand of the self-gravity scenes shown above; it is not a pass / fail test.
+`demo boiler <outdir>` builds and runs the boiler; its keys (firebox height, open flue,
+roof openings, feed and spark timing) are listed at the top of the scene in
+`SimTests/scenarios/demo_test.cu`, and `export=` writes it as a client blueprint.
 
 ## Using the engine from Unity
 

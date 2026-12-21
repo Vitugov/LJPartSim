@@ -32,7 +32,7 @@
     { "name": "CoalCore", "mass": 2.000, "sigma": 3.0, "epsilon": 5.000, "color": "C9A27A", "size": 3.0 },
     { "name": "OxyCore", "mass": 2.000, "sigma": 3.0, "epsilon": 2.000, "color": "3D8BFD", "size": 3.0 },
     { "name": "ExhCore", "mass": 4.000, "sigma": 3.4, "epsilon": 2.000, "color": "FFFFFF", "size": 3.4 },
-    { "name": "LidCore", "mass": 4.000, "sigma": 2.988038, "epsilon": 40.000, "color": "C8D0DA", "size": 2.988038, "bond": { "eps_B": 20000.000, "alpha_bar": 2.50 } }
+    { "name": "LidCore", "mass": 40.000, "sigma": 2.988038, "epsilon": 40.000, "color": "C8D0DA", "size": 2.988038, "bond": { "eps_B": 20000.000, "alpha_bar": 2.50 } }
   ],
   "molecules": [
     {
